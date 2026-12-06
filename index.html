@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Race | English 6th Grade</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a kids' video game – bold, bright, fun, never academic.
+   IDEA: a racing championship; each grammar task is a race lap.
+   PICTURE: hand-drawn SVG race cars, tracks, stadium, finish line.
+   COLOUR/TYPE: night-sky indigo, sunny yellow, orange, teal; Baloo 2 + Nunito.
+   LAYOUT: one column, chunky game buttons, sticky bottom action bar. */
+:root{--fh:"Baloo 2","Arial Rounded MT Bold","Trebuchet MS",Nunito,system-ui,sans-serif;--sky:#1d1650;--sky2:#2b1f73;--ink:#1f1a3d;--paper:#fffaf0;--sun:#ffd23f;--orange:#ff8a3d;--teal:#21c7be;--green:#38c172;--red:#ff5a5f;--purple:#7b5cff;--muted:#6b6690}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{background:var(--sky)}
+body{font:17px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--sky) radial-gradient(ellipse 120% 900px at 50% -10%,#3b2ca0 0%,var(--sky2) 40%,var(--sky) 100%) no-repeat;min-height:100vh;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 120px 80px,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 200px 160px,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 60px 200px,#fff9 50%,transparent 51%);background-size:240px 240px;opacity:.7}
+h1,h2,h3,.game{font-family:var(--fh);line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,textarea{font:inherit;font-size:17px}
+.wrap{position:relative;max-width:760px;margin:0 auto;padding:16px 16px 120px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 26px;border:0;border-radius:16px;background:var(--orange);color:#fff;font-family:var(--fh);font-weight:800;font-size:21px;letter-spacing:.5px;box-shadow:0 6px 0 #c95a17;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c95a17}
+.btn:disabled{background:#b9b4d6;box-shadow:0 6px 0 #8e88b5;cursor:not-allowed}
+.btn.teal{background:var(--teal);box-shadow:0 6px 0 #138a84}.btn.green{background:var(--green);box-shadow:0 6px 0 #23864d}
+.btn.ghost{background:#ffffff1f;box-shadow:none;color:#fff;font-size:17px;min-height:44px;padding:8px 16px}
+.btn.big{width:100%;font-size:24px;min-height:60px}
+.card{background:var(--paper);border-radius:22px;padding:20px;box-shadow:0 8px 0 #0003}
+.white{color:#fff}.muted{color:var(--muted)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#fff}
+.top .av{width:56px;height:46px;border-radius:14px;background:#fff;flex:none;padding:3px}
+.top .who{flex:1;font-weight:800;line-height:1.2}.top .who small{display:block;font-weight:700;opacity:.75;font-size:13px}
+.xp{display:flex;align-items:center;gap:6px;background:#0005;border-radius:99px;padding:6px 12px;font-weight:800;color:var(--sun);white-space:nowrap}
+.teacherbar{background:var(--sun);color:var(--ink);font-weight:800;text-align:center;border-radius:12px;padding:6px 10px;margin-bottom:12px;font-size:14px}
+/* login */
+.hero{text-align:center;color:#fff;padding-top:8px}
+.logo{display:inline-block;background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 6px 0 #0003}
+.logo img{display:block;height:58px;width:auto}
+.portal{width:min(300px,78vw);height:auto;margin:6px auto -6px;display:block}
+.portal .spin{transform-origin:150px 150px;animation:spin 14s linear infinite}
+.portal .spin2{transform-origin:150px 150px;animation:spin 9s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.title{font-size:clamp(44px,11vw,72px);color:var(--sun);text-shadow:0 5px 0 #c95a17,0 10px 24px #0007;letter-spacing:1px}
+.sub{font-size:19px;font-weight:800;opacity:.9;margin:6px 0 18px}
+.login{max-width:440px;margin:0 auto;text-align:left}
+.login label{font-weight:800;display:block;margin-bottom:8px;color:var(--ink);font-size:19px}
+.field{width:100%;min-height:56px;border:3px solid #d9d3f5;border-radius:14px;padding:10px 14px;background:#fff;color:var(--ink)}
+.field:focus{border-color:var(--purple);outline:none}
+.err{color:var(--red);font-weight:800;min-height:24px;margin:8px 0 4px}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 0}
+.tag{background:#ffffff1f;color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px}
+</style>
+
+<style>
+/* avatar picker */
+.avgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.avpick{background:#fff;border:4px solid transparent;border-radius:20px;padding:10px 6px 6px;box-shadow:0 5px 0 #0002}
+.avpick svg{width:100%;height:auto;max-width:130px;display:block;margin:0 auto}
+.avpick span{display:block;font-weight:800;font-family:var(--fh);font-size:18px}
+.avpick.on{border-color:var(--orange);transform:translateY(-3px)}
+/* hub */
+.modes{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.modes{grid-template-columns:minmax(0,1fr)}}
+.rankbox{display:flex;align-items:center;gap:14px;background:#0005;border-radius:18px;padding:12px 16px;color:#fff}.rankbox .rk{font-size:40px}.rankbox b{font-family:var(--fh);font-size:24px}.rankbox small{font-weight:700;opacity:.85}.rankbox .bar{margin:4px 0}
+.xpinfo{font-size:14px;background:#0002;border-radius:10px;padding:4px 8px;display:inline-block}
+.mode{border-radius:22px;padding:18px;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 0 #0004;text-align:left;border:0;width:100%}
+.mode.R{background:linear-gradient(160deg,#2fd27c,#16946a)}.mode.X{background:linear-gradient(160deg,#3d8bff,#4a2fc7)}.mode.L{background:linear-gradient(160deg,#ff7a59,#d63b5c)}
+.mode h3{font-size:30px}.mode p{margin:4px 0 12px;font-weight:700;opacity:.95}
+.mode .ico{position:absolute;right:12px;top:8px;font-size:54px}
+.bar{height:14px;background:#0003;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.mode .go{display:inline-block;margin-top:12px;background:#fff;color:var(--ink);font-family:var(--fh);font-weight:800;font-size:19px;border-radius:12px;padding:6px 16px}
+.codebox{margin-top:18px;text-align:center}
+.codebox .lbl{font-weight:800;color:var(--muted);text-transform:none}
+.bignum{font-family:var(--fh);font-weight:800;font-size:64px;color:var(--purple);line-height:1}
+.word{display:inline-block;font-family:var(--fh);font-weight:800;font-size:34px;letter-spacing:3px;background:var(--sun);border-radius:14px;padding:4px 18px;margin:4px 0;box-shadow:0 5px 0 #d1a514}
+.steps{display:grid;gap:8px;text-align:left;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--fh);font-weight:800;display:grid;place-items:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+</style>
+
+<style>
+/* map */
+.world{margin:18px 0 6px}
+.wban{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 8px 0 #0004}
+.wban svg{display:block;width:100%;height:auto}
+.wban .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 10px;color:#fff;text-shadow:0 3px 8px #0009;background:linear-gradient(transparent,#140f3dcc 55%)}
+.wban .cap small{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:14px;opacity:.95}
+.wban .cap b{font-family:var(--fh);font-size:28px;line-height:1}
+.path{position:relative;padding:8px 0}
+.node{display:flex;align-items:center;gap:14px;margin:14px 0;width:100%;background:none;border:0;color:#fff;text-align:left;padding:0}
+.node:nth-child(even){flex-direction:row-reverse;text-align:right}
+.dot{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-weight:800;font-size:30px;background:#ffffff26;color:#ffffff99;border:4px solid #ffffff40;position:relative}
+.node.open .dot{background:var(--orange);color:#fff;border-color:#ffd9bd;box-shadow:0 6px 0 #c95a17;animation:pulse 1.6s ease-in-out infinite}
+.node.done .dot{background:var(--sun);color:var(--ink);border-color:#fff3c0;box-shadow:0 6px 0 #d1a514}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.node .lbl{flex:1}.node .lbl b{display:block;font-family:var(--fh);font-size:21px;line-height:1.1}
+.node .lbl small{font-weight:700;opacity:.8}
+.node.locked{cursor:not-allowed}.node.locked .lbl{opacity:.55}
+.stars{color:var(--sun);letter-spacing:2px;font-size:18px}
+.stars .off{color:#ffffff40}
+.node .me{position:absolute;width:54px;height:44px;top:-24px;right:-26px;background:#fff;border-radius:12px;padding:2px;box-shadow:0 3px 0 #0003}
+</style>
+
+<style>
+/* mission */
+.mhead{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:10px}
+.mhead h2{font-size:26px;flex:1}
+.mhead .pill{background:#0005;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.power{background:linear-gradient(135deg,#6a4cff,#9b5cff);color:#fff;border-radius:18px;padding:12px 16px;margin-bottom:14px;box-shadow:0 6px 0 #4a2fc7}
+.power summary{cursor:pointer;font-family:var(--fh);font-weight:800;font-size:20px;list-style:none;display:flex;align-items:center;gap:8px}
+.power summary::-webkit-details-marker{display:none}
+.power summary::after{content:"▾";margin-left:auto}
+.power[open] summary::after{content:"▴"}
+.power ul{margin:8px 0 2px;padding-left:20px}.power li{margin:4px 0}
+.ask{font-weight:800;font-size:19px;margin:0 0 14px}
+.q{padding:12px 0;border-bottom:2px dashed #e6e0f7}.q:last-child{border-bottom:0}
+.q .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#efeaff;color:var(--purple);font-weight:800;font-size:14px;margin-right:6px;vertical-align:1px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{min-height:46px;padding:8px 18px;border-radius:14px;border:3px solid #d9d3f5;background:#fff;font-weight:800;color:var(--ink)}
+.opt.on{border-color:var(--purple);background:#efeaff}
+.opt.ok{border-color:var(--green);background:#e3f8ec}.opt.bad{border-color:var(--red);background:#ffe8e8}
+.chip{min-height:46px;padding:8px 16px;border-radius:12px;border:0;background:#fff;color:var(--ink);font-weight:800;box-shadow:0 4px 0 #cfc8ef;border:2px solid #e6e0f7}
+.chip.sel{background:var(--sun);box-shadow:0 4px 0 #d1a514;border-color:#d1a514}
+.chip.used{visibility:hidden}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;padding:10px;border-radius:16px;background:#f1edff;margin-bottom:12px}
+.tray:empty::before{content:"All placed! ✓";color:var(--muted);font-weight:800;align-self:center}
+.buckets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bucket{min-height:150px;border:3px dashed #b9aef0;border-radius:18px;padding:10px;background:#fff;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;text-align:left;width:100%}
+.bucket h4{width:100%;margin:0 0 4px;font-family:var(--fh);font-size:20px;color:var(--purple)}
+.bucket.hot{border-color:var(--orange);background:#fff4ea}
+.chip.ok{box-shadow:0 4px 0 #23864d;border-color:var(--green);background:#e3f8ec}.chip.bad{box-shadow:0 4px 0 #c43c40;border-color:var(--red);background:#ffe8e8}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:92px;min-height:42px;margin:2px 4px;padding:4px 12px;border-radius:12px;border:3px dashed #b9aef0;background:#fff;font-weight:800;color:var(--purple);vertical-align:middle}
+.slot.sel{border-style:solid;border-color:var(--orange);background:#fff4ea}
+.slot.full{border-style:solid;border-color:var(--purple);background:#efeaff;color:var(--ink)}
+.slot.ok{border-color:var(--green);background:#e3f8ec}.slot.bad{border-color:var(--red);background:#ffe8e8}
+.bank{position:sticky;top:6px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:16px;background:#f1edff;margin-bottom:12px;box-shadow:0 4px 12px #0001}
+.mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mrow .left{font-weight:800;font-size:20px;min-width:80px}
+.gapin{width:128px;max-width:100%;min-height:42px;border:3px solid #d9d3f5;border-radius:10px;padding:4px 10px;margin:2px 4px;font-weight:800;color:var(--purple);background:#fff;vertical-align:middle}
+.gapin:focus{border-color:var(--purple);outline:none}
+.gapin.ok{border-color:var(--green);background:#e3f8ec}.gapin.bad{border-color:var(--red);background:#ffe8e8}
+.line{width:100%;min-height:52px;border:3px solid #d9d3f5;border-radius:12px;padding:8px 12px;margin-top:8px;color:var(--ink);background:#fff}
+.line:focus{border-color:var(--purple);outline:none}
+.line.ok{border-color:var(--green);background:#e3f8ec}.line.bad{border-color:var(--red);background:#ffe8e8}
+textarea.line{resize:vertical;min-height:70px}
+.prompt{font-weight:800;font-size:19px;color:var(--purple)}
+.fix{display:none;margin-top:6px;font-weight:800;color:#23864d;font-size:15px}
+.fix::before{content:"✓ Answer: "}
+.q.bad .fix,.chipwrap.bad .fix{display:block}
+.q.ok>.mk::after{content:" ✅"}.q.bad>.mk::after{content:" ❌"}
+.reading{background:#fff;border-left:6px solid var(--teal);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:17px}
+.reading h4{margin:0 0 6px;font-family:var(--fh);font-size:20px;color:var(--teal)}
+.answer{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;padding:8px;border-radius:14px;border:3px dashed #b9aef0;background:#fff;margin:8px 0;align-items:center}
+.answer:empty::before{content:"Tap the words below…";color:var(--muted);font-weight:700}
+.answer.ok{border-color:var(--green);background:#e3f8ec}.answer.bad{border-color:var(--red);background:#ffe8e8}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.verbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.verbs span{background:var(--sun);border-radius:10px;padding:4px 12px;font-weight:800}
+.story{font-size:18px;line-height:2.4}
+.story .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;font-size:13px;font-weight:800;vertical-align:2px}
+.dlg{display:grid;gap:10px}.dlg .say{display:flex;gap:10px;align-items:flex-start}
+.dlg .who{flex:none;width:72px;font-weight:800;font-family:var(--fh);font-size:18px;color:var(--teal)}
+.dlg .txt{flex:1;line-height:2.3}
+.tfrow{display:flex;gap:8px;margin-top:6px}
+.action{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#140f3dee;backdrop-filter:blur(6px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.action .in{width:100%;max-width:760px;display:flex;align-items:center;gap:12px}
+.action .msg{flex:1;color:#fff;font-weight:800;line-height:1.25}
+.action .msg small{display:block;opacity:.75;font-weight:700}
+.donebadge{display:inline-block;background:var(--green);color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:14px}
+</style>
+
+<style>
+/* overlays, reward */
+.overlay{position:fixed;inset:0;z-index:50;background:#0d0930d9;display:grid;place-items:center;padding:20px}
+.pop{max-width:420px;width:100%;text-align:center;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.pop h2{font-size:40px;color:var(--orange)}
+.bigstars{font-size:56px;letter-spacing:6px;margin:6px 0}
+.bigstars span{display:inline-block;animation:pop .4s backwards}
+.bigstars span:nth-child(2){animation-delay:.15s}.bigstars span:nth-child(3){animation-delay:.3s}
+.bigstars .off{filter:grayscale(1);opacity:.3}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.tcard{position:relative;border-radius:26px;padding:22px;text-align:center;color:#fff;background:linear-gradient(160deg,#7b5cff,#21c7be);box-shadow:0 10px 0 #0005;overflow:hidden}
+.tcard::before{content:"";position:absolute;inset:10px;border:3px dashed #ffffff70;border-radius:20px;pointer-events:none}
+.tcard .animal{width:140px;height:140px;margin:0 auto;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:84px;box-shadow:0 6px 0 #0003}
+.tcard h2{color:#fff;font-size:34px;margin-top:12px;text-shadow:0 3px 0 #0003}
+.tcard .members{font-weight:800;font-size:18px;margin:4px 0 10px}
+.tcard .badges{display:flex;justify-content:center;gap:10px;font-size:40px;margin-bottom:10px}.tcard .badges .off{filter:grayscale(1);opacity:.35}
+.rankup{background:var(--sun);border-radius:14px;padding:8px 12px;font-weight:800;margin:0 0 14px}
+.tcard .msg{font-family:var(--fh);font-weight:800;font-size:22px;color:var(--sun)}
+.sw{background:#fff;color:var(--ink);border-radius:18px;padding:14px;margin-top:14px}
+.sw .k{font-weight:800;color:var(--muted)}
+.sw .v{font-family:var(--fh);font-weight:800;font-size:40px;color:var(--purple);line-height:1.1}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;font-weight:800;border-radius:14px;padding:10px 18px;box-shadow:0 6px 18px #0006}
+.foot{color:#ffffffa0;text-align:center;font-size:13px;margin-top:28px}
+</style>
+
+<div class="wrap" id="app"></div>
+<div id="layer"></div>
+
+<script>
+const DATA = {"logins":{"113d9f08010f95":"aoPmcuynh2ERXljNsHuz0jAHamI5oOh5Dt1eMyPL+FUPnsyag/k9dszyzFv/g8HPSycziI64OQ5LrC9jCnSmEJHbRAOfty3X26t1pnNUFDycQVORW2w=","1f318a26ddc9c6":"O+0Q0yJ/YTd6zZzQCud1NJotYLMgHrr7T0vddsCNQj8zlNdjirSme6EFrsjTkvkY7zv4Si6kMjlHjl+nFDuYnxCuNRfKO+N43/jsfmJHX7h0MRe8buk=","1e70c4682e8a2a":"ptt5Z9+qSO74eAEPHne2S23Cym3ZG3ToFcbUWh97arwTLqGPahIMxD0DPBrGx9u/fe2/1LsB20A1e2sH1Ed09WRBMV+Q1hxoREw92Yszc1LM2V5hUwU=","622dd74be5eb0":"5j+hCJczGw74/LDQ0MG6v4AWFKGONyzJ9n7aGHdSBRUO52wECfJ1s7zVAiqkqCiHfiuw4tfbS8vn9jxHaw7kv7Q28bjGSllR2aDkgw==","12733b527561fa":"uRhHZn0n9oSEb3QrwsI+61SUtLFtM2yP7Hm/BF/2RtqLtUDJ8XP0DloeR8pDHNVHfblRpId7Zm1uL2zwvJXeC1uT3O3fH99hZ2buC5yXB1vO","4e74ebeb0bf94":"p9TJkBD98gtfvzXP7zMK0alQdLA58PCxGMFgfhiuHve/yuE1F4ih+KNDF15F4oUDJGtvVqKlsRmiK/jxfGqsqLef3TAy5epjiNAa6yo6GR4=","1e2ddd95688ec2":"+E0ivNs8vZS3OQ/4wSMQ/Dw835zzLm24Lx3+SMtbQpsq2UOtGMgig3DwNbDQXgjEQmU18KqdjqeYCGLZARE4ZTQ7fsQ9+5I4+PyKSp3IbreMKhORacsOCQ==","1a35cfd3ec75d8":"ju9TC9sk34eFTO6rKgI5TW9p1UX3h4ORAuKevSAptuf34PLSGGBnJfbk6NCyQti10U81nenBxOUUGJj1WdZi5NtVIcNvrf25z77AJ7sIRJpwwzQgeH6Uzg==","eeab44235cf43":"nbsD08i217f8kFthArNX2JKvpsND8/CipR0ujfgKKQAKyFVIsA57rpV8LrpULzxZuN6GkXH6MNLl5v7/r0hGSpIw4IGqhjmv0s5UzhoBUSy76bfqgvzOKw==","1d3eb8886d058c":"/TcPbt/ZhoQowB7TMi7b1dzvkktfIXidTrcDoPaCF2EOcDy87Dv1OCzpVHD53PXGTotsWit6BOkXQ29iXL5qrnyDUgxsT6odcBUFEATFvDY=","1592e3eec73e70":"zarzDyI66WwPqWIejguIfL8GzgfCRLf3cvH8fE8zVggu83J6dXC/EzYCCgFtRroJMJb1BvCLsQ4QZTESLA5JsOtQDR8PgknvzURH8/6xE27vpj5ryHs=","12b1014c841491":"9i3tSVRG0uBNorE0GQ/dCcKgibX1eJ7YNBmY6/+CA4qSv9AVFhHeYCWyJrC3GMgVxHrown3bBLTpCdfWWEvhWSw0b16HbF0hty2EtJPUAURJxn07das=","1076ba0d087943":"UfYIp5vAEQ565s3Vl0JkumaLvr/aBjs8Cqon2rT9ZZESnqfKnFyOsWUPYtzIikYB4VMTmyU01qGpw5Q+PeKdpSG20RTD9nvj+q7HQTtmldQUTVxepTE=","20d994a33852d":"h0Tz/7oIlFeGm/zJbzpF59i+cyxeuBh41ZbShmRj+3fB+craeWN4Du9J3OEKlVat3HQCS0D24T5AFj3ZMcO0xUwiIdx+hoRhZptOHR9sNA==","158ecbadaf5c9a":"VSTLPggN0XK76VwIZRLxI2/vYDkeTKO9mQbvIrvxPlZ/WnoRQj1gJAbUjY02CFo+eGjJqibzru5GgwOHakiPu2KMiHXazq7ELKED","14d7e294f266d":"+EuBw7d1Q7rS9xJfPuFBxXiCREI7Jjwfi7/d6PSXx+Y3tS1GL77HNUFvH4/JngR+/e18aSlV1QdX7IltD4N780dnHPnNVC313tMgL1NQsPtWKyKukgL2","4e08582c99cc0":"j4V4HpN5aYxWUzYmUHAux3ZEhqGSR3Vn6vuQotXP4XT9XsrkD/KWQx546mcw35+dBCViR0cldCZfEk0Hcbh/xHUh5ZRdhdqSonQBAXaPHWF5rxXAZlHy","13b56c7c4a1c6f":"+lMN+k2LuBtTa0DCzbE5hZcYgjwx9R5VH1WuYTTz56PLcVuhTgkXJW9lXLlMqSWmZ6gJRg110sV1rrbBLRB6uzFT0ppcts4IfnxNmgE6bBi5mNnBFsBq","1c21f14af4790c":"VY1WpMI1o6RgoIRYMzWF6D27UP0/VnmY6lBvrsDDE0AvX0oFFguAOypj2f1ZsviDfVybFwK8VAYWg2N0zgg/s5f3kRquIIUp+leNFMMj418dUNE=","76aed526e9eee":"LiDbecN/0Vn6Ha1uobeFPv0a1nwW/hE210bcfqwxoH7gdI2GNTtwfqA4TI5J530T5SlsEc8VTl9Q+YGeFAO7BLtVTHoJ/bbvoCxfjUmz9czB8ns=","141afe46daae39":"h2jxsT/6W/DVMR915e57iDUqts3xZ/r3e0KEltLPqqhu6QHou940KtS+FGxLHuV6yZT1tYCmWlu1UqEVA8vTJ0/rsy3FgqME2NHjzU8HQ3AWKz8=","1a6f0854bb57d1":"ZKPCIdHweV01xywCWZ3MA4ZQ1kQb/5obf+MA2ERySxeQoPHX2bdulbACw3If1HZJOAZeQJYyI2CKJterwb6aYxVjBqczy0R6XZfde4vZQwdx","d788a66a054f5":"dJFzASI3WgK0TzgFE0MXC24JY/SsqvCOOSNbTHEZdUIpqStP0h0OgIMdrX7aBSPov2STVaz27IL812aSwVRZYw6kENSgnALLkTV+ZI0=","18d758bd3dcaf3":"Q1sce2FRvN1MDMGiiENjfj2Qtlsjea2pM5Y2+UWVfoWK5bBNjOktrwBOSEl4MeJOSzR5CR7/4pTp+/oNBX7qeF75C4DVI58sBCRjF4NeTwwXTPiGrxo1cA==","78733075dcb15":"i+lPIYhsB5HlauIa4Q9M++CG48PV9u0kC0sfz1MkE086vqiP/oKgL5Uf3NfeL50qAH6iv4aYOZdtirGbZLo7tm3sepvkjQx/ekrdYP/LpTouNlAnEdRhhg==","1e5a468a05f9ff":"BybOtEnHA+DAcbd2rAj1VRxmJ4zuOWlL1gudobYbSdIJUUrCE5F9+ddZ8AcQCK7uyNFYCuDC11u8//T9DOixjtXyX6mGH2WB3jJ2WASzM2vwVNYcJq2TmQ==","1a5960644746f2":"ZeTc7dRXjw6h804ASUxX/yXIxr7CsVYpGXMix2i9vXbnWdrvJ/7UK39u+Ub8zPFqs7b5QxTqonyvlNgNpCRmLAlRYLdXQ/dQ7nmbcw4R","13d8fbac522c94":"L2KuvvOjX8VhsgaVf3pu7dhnwH5TbbKCvTEYvbyvFFoC1x8hn/ZZzcTLWv0OaNRtW+qJcOjxiUj+MaOCG2ldgMQ7+LZsAg6w4PxMzRLeHDOCHy2uI9wx","17bd9e3816afeb":"sQq2dEoogrRv9foUCaMonDSU8/O+XFWsUUz3vQggxEEckczZGIJ4fQkHJsYZO3yrTF4OVGuldm6s5QsizGnM69VkufKu7bng6diendm/Z454xCiPbLuR","e9a234a23b8ee":"LKM8BYN1oSnxKTdgePKtUAmgGG6UOPq2aXxqLMBV4X82P3UPm5OVRrEBld+6xIw/hC2x5ul0c6ct+zqqj3xUrcLTi3yH0XiIBnvhXFyUPt+R4QgQqUsk","3918260b1e6b6":"ZExwQ9vsFwyvcoT1NV9IZ0ErthVRCUfEBcLU1E0bHETIYXE5M11LMNfCwy9Z7b6d7raPB4IadczHGhwxwYzB5a2BycoEqJUOJYSG/OfKPUk=","d548b21c3349d":"HxuohssWzVj0g6et2IBBQ0Vkv6wqWfg2FjkQn668aWo1+t4neg/QI3vDP3i/XsQwwXEPwXokaS475p6qQKdwmrsaGOA+pCpXsNQOotr45g==","db4a0c82f6ee9":"DkPoMosDzelI352Rs413u+z7zO6NDCi5ZlKS0ide2kgfQjS0JhkP2/nCYU7IvkU72aQY9MjLrwWPu2iYB2IaZ2QVgEBn6SvUeXApLw1JwiM=","1e8f4f964a18c":"5G9ay79Q6+DzSuQVCTGaHzVTA7hyPtaMGfZXR49f8ZvCtUSJe3CEaiTicAHPpGQIxzb4LVZJoW+QhoDFAleYL95VUfi3niBLUiuQ652Ye0Dr","1de6d37d5cb755":"LlrhvWyU5EvEvFDU/rhWks92Ao6ZZ63wbFctaO4RYSqmRRhjALsQ0aDycaV6nFn69utLIEGuDlHfo9zvuMt595sCCCHHLhuKI42JGxiK5lMLetCGKSc=","1adc9c14732328":"0T5nbBzV9LhIn/aF3z06WZjP6xZrHNpHudb22VcBqEnkB0rgY/pgplFwyFfFELkvY0XtDSUs8Yp80xAsdQfQosp8IYJNMhrcfLI3hezDlpd5wg+8WCpxnbYr9tM=","90593e6c0bfee":"+KgXGXeKYNctYdjfFQivLHukjn4LY6bJJsJqPTe03NndvEUFM/cbtQh5ewOIBIPvgfVuWracMFBcifCBwtWb4oMwAGUPSmmBmzPaacbITl2Hpof540tNIXyZiKU=","1ac494a95d9956":"HNvUTWC7XJkbQC7bs6xMTwwk9ZYhuj1AXhheY4gKpbx82rhL0F78ghQ5dRch8Cdqxb+NZ8clHGa8SCwC9yVeRMaeaaqHP8TsiwFbJ1CMaosnBQZw4F9CYubucBU=","1bbf736ab49488":"z9crfXYHl46khYM913jvnZ3bfBDj9gd10QgRG9PE0uY23Jghvy2/Y9ibGd+fKEMxnXIYt398VF3B7zNfibhUhefwzmXXJhHWEgIANgpdaalgicI=","1e3679190d2a39":"nnil/FlAGvLZnnxbOGgxr99AHRV6xImfNonqg/W/l4WrQZSfltJ4wOER4mr9w17Jy64hiSQ+ZfDLZhy71+MuE8DS8ZA/jhY8CpOUHojI9Ktg6Q==","4513f52d825c":"CnvxPcqkWUsrDKLwpeIJqPpnrRHWfAqaPbrLUY1gygoo/T8Wun/3hWAY39B2KxMYqqPXHyHr9UqbZETq76B66t8kb5wrCVcmvx0jnni5u4TV8zleDNQzTw==","d157eed1d82f6":"qo6YD22gV1prG03Sz9QBFzowiFIWupvb9amje1D2EXBGBe7Q4x+mY/cfDGjYLDHV8Cv8vZ67ZodS6bwDyIBEpCG4rbBqe6Z4eN/mbgx/t6uKghFQL0Q/gg==","7fe54059dc079":"+SCUlk8AXTO2Z7huWEW+SIB3dK6Qa42EX+uqt/7aJCzhzkZpEW2j0IVLsvZwKbcFeaBapm2MlZxbeuJK81EuZRiouaXraIbCCDhRjL1O3dzinLVAyJx+bQ==","1b7d1450c95ed4":"S+ZIjbAxTJ4M6dUXnqS9M8oWm3BJh97mp7//o3KQgTYjEbWU0PK/vHX/L1Rh3hDfUa2/Ogj29zyr3zdXinBx71A82O0Eg0ebTEdwJw==","620ce00c6183c":"pNWqyy96SN+6ttgN19aClscYwhbg6e1NLYXA940g9sD0Sd0eKQlcH1hi5MXrBxmIHib/u3WWirUnG9p5JmbM8cIfIM6hPT+nztzDa5/EPA==","c2c26b198d8d7":"ftk688rPZ8NlDYLuenzmGm+I8naJ50/RsWwWK62GO4kjn2QL5bz+DdRD/d/LVFrQEwT/E/dBUtJQ4/uZn+xYtinhylIicEC+ir3KUdhyg/A=","198183cf201267":"qu9ulCKb3fYicV3lZeFq3VOCHLUjlgGBIg1/PMg4w1x+/NOWn+r29+x2Tw5vF8ohj/WRuKxxqgupq1Eeukair3fHgsKk0e1zY+cl/tLqJBr0sqcn7L4N+E9gnzqmHQ==","12af85dda27615":"l+ah/gnNUPmS0slhnj1l0xj21i9KZFhNCTryZ6tbvs9mJtGPGNjMNur9ujF0748pexwwopsYSO+h+cmBtmF0J6IyE5ypAsObfbDX4E75bybzvsdmuuCEOpQ5uhRDCQ==","1bd3ba277c5d35":"xtUFyehd3LPD3wXXz4vOt9bSgIqTEGsFtg07/4hObgNXiVZcPQcychwzltR099aEwrW1WuD5PxRVAlbefD0VfpVX4k3QZx50zTmL/Wm4qRShOee8Tdr8xl86Y5bi/Q==","1efd6d89f5ba25":"cfwaRxwjpTUBqqFjXkFAxnLiaLpqp87lc2SHoGs8pvAlXyWzsfLP/f8NUEdVU54Hq2InxmP/klnexO4+r5r0TOBduWcfe434Pw54HjfVUVbGjhCgs8nU","e153a0d74289c":"TqDhI3swTHzbn0h12X0DAJACowS8VI4SA7viVLKgZoBiw6j2T8FUTL6yPtKXLin9mTUNSZTWYeQZxTTdu6+1tRLAzuDORRJ7c2+7nqdtu+lZLHaF0w7J","f128ac7d4480b":"Oz+tOrKROaSq9hIS0hGdBosbPF+l3eY9CDjVtGveKKY35uj0rRKnrv6err23+K8mfHAxYBvcN+9cXr5oNa+ZBDzFh2mOJOuJFR38Zp4i+lsaLqdXaCno","193e586789dbd7":"jX5bFRhTnx5qHQa642VkYGBh3c7t+l3u1YhKU6FQETFzUfEnJjb2B0aX6ENNoLfAveQ7CuIo6j15L960+X0QNArfktAbVWTttBDIkDjVFVdycknp","1dbbc2e27c1944":"UErctv+1yjQ/EPxTbLK1kym0KNJpyS12AFkEmyfSonw1CSaPbdH/W3z8zWk/rQJxHGGrEajf0Z/jhVhwWPLgUxLHaG3d510wVsVN1kLzhpGE5FA+","14458f37e65135":"bshAvnxSnXAcNthYx6u6pAmhf4LMYrXKkJJ43n3Gq0kCEp+2sVI4i77oLsR3QKg8HAJpFpN6XvABV8pHr9zgT/fHLQQj4OyjlwhJoVu9yjPX59oe","143d28f9df1576":"7Ejah9Mus2QKKW7YfI735ojApKztqWKLD4iy1ffsz35PYtzkWGO6ZKFTrM5E4ZKNHSed5pVQc9zuT1JQ5rP6T97Dcw5SFxWBiZC3+HAKfc5k8YEEpEQC","154f8865b775a4":"wJo1NHDSEg3viXz3Vs48pHdJQqfO9VKCV6X3iX3aQErSSgNSSbxgsLND0w7v0arvBQ5drWLjlldMChjfE3++C/V73JFdIrucbolv+wF/WXSW8GsAC0Ul","13c8b3808a407a":"7Wi4RwIeNxq74usjDMnDPWwmL3iLnAM1G2Hemd0CI6cgv0e5cN+QLNvKVlem1dlcZYcG6VvGGP+d0ti3dof1brPbSynF+tXQS/NE0j81ybPB9HgyI5tH","b660f884374a0":"pTV8wbGtwR7+8+YGQ9IOHksaCIiW1ofxI6sWoocfiBIfbXnDRv9aQ2Kmm3HLUaV+yaiuZyLFkSiPAkH3pJK9g+6NJkK6534R5GaBNnw6EcNhA2Lb","125529d2514441":"5dnW6RisjG6HzcWXKlASDLfKQIAkJ/Q8TA7Q6Jm/1Kl1DF2u4inXvTAEdZ6MRUmGJIMTJZkHA46Pd8RvsbdwvDIcn2VlGddhxWdbwihOo6dExllk","16a302b171842d":"JZWt6aGXWjQgjJwcveA4DA+y68ZRaJktzE5ftUj+VT6xqzAiBXyHUJExILROulXV/IzpTrKpYb/raukEFwxk1h4dwURPEnDubtAi3zz/oHM7uwW8","18372c1539e77":"R6hdnf4TAItu0DsXVeZlCg6LOBSYbm1EN6W8i/TGhVHIuQt9D6edfV0PaZisfA4XhVHlwAicImiTN1SoShePs5bBuXG0iZL1FzyYVIZfVM0J8pc=","8fd37b6da8e52":"NuJN8c+pZM6ulE9FnsPiJQmvovPzyYpdgMDsqHD7gmc9j7Jzi3mDvUv9aP2J/Uyz6aSJdf3c2h7Ei/gyhZ+SX6qs2O3kMOY9dHJylk/7UMFpzg4=","2f4344c5395a5":"WNIadbkInaZDNq0h5L5ABfx+Ah4Yw7stksMKJSDnB+EWWEm5GiUz3XPX8v+Z2VSFQmrTwcBK0mi0tKalmbzwaCtdgvjJSZkRZmwoZnRxqHu+oB4=","11624ddd6fe117":"ZwlUvODA/JrJuu3S4egdEByYJZsSeOZ5+WBklgyGCDp91vSVUiYUvIk3DAw9ujFadD7S1b+gSgdA/W7Um60q1hXHZPgyMssLKb4KyTulPw==","12b6fb39d9ab7b":"+bpRpKNAvKUqKrehP9QIxUZl/0cxYikur78H5BxaTWR83aj/8xfuJSLVZm8G8bOyCaGI87B2imWdv0RPR1gS23d7HnWA5Y4cJODK2kW9ic5W0RVr","190a62a59120ea":"ti7IA8+/BySnHxZRm/KNrhb1mGwbRzSwHdUzC3TOovNuj6O5nG4FV6R+PfHyiIxN9aDdTQccjYK7V/KGnFY6dh7kYwXkYrOkws0vVBNbCiSnJxtW","105fdbe4762851":"qsppXCCdjB3o2onx3M16wYPBWtdMFOikGeWZizfnXV1tXamlOfy9LpiphNMoTweHPDGI28OOecIedNmsTxqxgLWRAN2UUI0NdKY6bTsK85+Dc2ci","e06d980215ad9":"yqtegQ7OGQGQjvD8BGgGORQ86BTWUb9k5XgzIw602CS286WXWuDXVNT2wgJrYE+cgS4t0+J4gTWA0wq2lGvHvQ0WiSr0JInT8p2kJt+HUuhB","1dbc9e9cf24804":"YrN6DM5dqZzF2UxVfBjuCjP2Hv2FgRYcVNdqSCfzZQISCzlgjb4C3K0nIi/GI8Qyv3jMNzhVNyUm0GERn8q6QLO4qmx9winp5ScYezA/Ixvq","18f2ed72751ca1":"Ar+Q8BbE9rZxw1Ehx5BFlGooMHGNpwvQ1oM/xax3ZlE3FzPQnAAJ5H5vqXM4JmJ3E7OZGerZcri5mU3yhosIQ2Un/2Mig2gnyCwTyIEsUKNu","1fb831593f7fc2":"mYwh19z99nze1/ENXZ1il+iHGXiZv519ffFWQ/loy9gZn/XoFSpOrtVqH4FRIW6duIhZfWuWoljEl2lLMpG1AbKFE1lAksQ6zHYIFPZa/nUA","1c2263cbceeea0":"gtHeGeqeDm4L56SOdxYt3PBIfkLd753oeXndkMaO8dbdhx06RczNJYXgFDN3jPp0XO3xLBe1h+5AsZEZ7jTMnEOMLx3OV56oQihlpDYOaatBbQ==","1a8b37bd96d1f3":"6zG9Bo3ybnkjcKMTg+rDhilXyu5/J047iViWnkkpVBNsSLsoDVri9XvXJiypyU44Zi1QidvP9BwScgwGWFutZgrNtWMS6+CK1Y1bFaY1KctG5GMXCqeQvnHOOOxfZQ==","db3c160c096ee":"uEh62UnleLRpA0qpnITveMC2zIIqs6ypkXBFfR9+hqvgum1iaKex8W/M8Vg8bJX97w28UO27Ni11Z4kYceCQCeH1A10V2mg/9RXz7fX3IfspIEg7ejGlp+mBE6UukkU/"},"teams":{"6D-0":[{"h":"18e199344c10fd","x":"O+xu2yvc8l0dX0vkc/amsX5T7f9mZZsHsVa/ZLiieSG9W0EAD3PnAtPDmGM+56PRvdvajTTqfo4xHg32smeoFsdcBlhGI8hTRIvFgi2JDGvR8TUEgZBwa3pI7AHrr4lcAz8HvJEOhqbRFXEJmXNZS6oEtLNmgJPwnRrIk4CUbg=="},{"h":"bd42ce9094147","x":"6NWduCEGF20T59SwXaEeJRVlOQftYicBPxVKQQt4OlT9QTsh+SbEh8MSNLV6s1XsZx3RNERBR6P9wzpV/Wf/XsQ4vhajNLv0iaT89YJq0eNANlnihvbCCrCTeh5dkorfGc4zw/Z+G/3u//td1WycXdvMupn6tmuuIpJ5TjI4/A=="}],"6D-1":[{"h":"7f41707aa6d00","x":"ognGU4AevvJ68O5bZCU5E6+UJfJMJ9BZWZZllrfJb0JIKteX59Vc0DA1iKW+xVMUlv/EN2Winyh3l5DBZnAwPeKa2rCG8mO4ClBHG5sqYv9FEOhLCxbemT2LtAolMpGyPKMlOu49iqkXpD56wWwdnQg1BnrYXtziYg=="},{"h":"164b0733513717","x":"byyJYBX5NA4K9NjtxYijdF4mly3d8DqHvgOHehRnyXEBb3+aTANcKjhC+U8n6wLOW6svh+od6nsCtT+Fkl/gfAuHfAT3v7/1aOGyU39dEA7r7Xt+VqNF2x8EcA3WOnEVRaEDJghMYVtvqR12CWoFjlsFN7BJT/P3KQ=="}],"6D-2":[{"h":"a354c5c0835c0","x":"yUkcGRJWQOYR9S9xhW+g64f8yRUawh4TREOLMPeICs0WFJvtcfdrM8zoREO9/MuA0c6NiT7UWuWDpOt+d2xHmZV52CHgTbVc32FIBkSaT7tYK9Udnb6vro/tPU/3y7aDorH2FiPpTtKLVEd0s5ka29IRf39L7cpWb0rijyJ8JtE="},{"h":"1b369a6ae2e1de","x":"QuH2zNysmqMmvs6/VydOnP2seLRaw9DTaLftyspYo1yeYFjGqVFq7kmzltSPBuhFZzVk4+5zwt4ahSIow59/vw9fXyX+dWWhxM2VbQpCWKtYalTLJuDg/AGSOIbibbZYqEDiSrz+NEYF/NT9mwRIiJkj6qaIogSQMQKKRjPH0PE="}],"6D-3":[{"h":"12bcd580c0e508","x":"A4KbYGVH03u+mDZ4Afgez7d1oTFWWX2jv/sfpTKGfU0RLcETaB81LuVwYn05o5YatrxHk6STTwGCO50N2f/JmfPK2hiQgf8TJxoNWuAisXLOexGOPpDRiWAo8sgI7xa+ft5DnVc02suUIY/OtV0Qy7oR9Xi768nQxxZuztmqO5NpmHBn"},{"h":"1bd3862c63db45","x":"ntBDQbUtyNTrSJd9B0DaBl64F+Mr565F8caR2beMa77nbGtUvewUombDv+scdHopFhYEMmeLWxohlVyVvNmR2qmp/rmneVdK/4XszWuv8o84ObbKmfeWbEGSilamUZrzb9Qbqf7Gc6QYuec1XhlrwDnhwROXxhHMKkNy6Fs6dZZ5RFv3"}],"6D-4":[{"h":"1bb62c54db6c37","x":"XYZHrPc3Nuvp9j9Pn9rDTiCUJqd6gHvVbcGitahTrJ57KHpNtxLysbSk2q2io50i7Edj/MjvSYaKkZHdm+4QbqfQsFGaNSLqtEU4T0vJTvsBuXKVtRX8uU9NmtyUdQ2W/9yRbpbMVNKehxB+7zlIAhBSbGfrzeoO1SYdYDaazA=="},{"h":"132073a9c53fc0","x":"SHBYNj9DVtrao9I+iFUTb7eYaT5TmLDkQoA+MTcVjZQCg+hAKqA+H2bYtq6mqiDkrHvoTkaanpIIvHgm89OaEEshgSPAKyXUJyDsz0DXTBLXiiTEck+4ePBxcqBKvhmQdkeqeeYn8+3q5gWcB3TOmX/FQCqtFVeDfEYLg2cf9g=="}],"6D-5":[{"h":"1d257ba4e311cf","x":"Eomh554p8UyMRhqjDv/2TeeqRFwfGzXPxWytxSBhbJH9/Kh5F/MQo299TSIyasmD33du1m+1rCRu6ZpXyl35pNceIsWJ3hLAk5MGMJqCzcnZ6+wBP/PvYSrznnI9tjH/WZFzOX8XsOX/B121Qff0TwtA/3PPtL5GCtzvmCjcSQ=="},{"h":"eec277dafb808","x":"P1+8YGOIiN7Qu3nuNLjGO6hM6mjEHMsKARjeI14E0gDg1V7Ue+AxIpgcRdA47Uj57IPZLYR/qC8k9Q9Jzd5iMf0dj6IqVVcdP4FuMG0UC0XKiHovs9S8HKsTLykpBGrVBGn276ZG8cl6o0S37PEesblvoNGJ4QfapUufUBwsNA=="}],"6D-6":[{"h":"13cc2d38ae697c","x":"w1n3m/GL6DOzXVjL+tCWdbHW5OrG/ufHrebHHHcZIW0ryP4jcjyQEb6ENCuVJ8zsgvqhL87+6kdPghWlIX2vLHEx2MwfUFwRAzJSicWAO4NTQQmMpvQ2mqRomyazUsT105z+NNhloH928SwkDrc5nzKriHXXotx311aJYM4Y2g=="},{"h":"158fe8874b16d5","x":"tAH/Jol67gPcnYvO37OcmolJ4nd4ZxIGrwvr8Mmnp0kcvNWHDIqZj46AbYLWp0xAC8qJmrHOlNB1ztSJzFOF6ylIBYHEhZEMb8wTHEYjHHo7j0EYA66EEZA2DlTrhmjHKqzOlAi/iNhEUAD4LpyhvlW8i6q0VQtLKwypxVbxzg=="}],"6D-7":[{"h":"1689e4a8905b37","x":"Lw1i0hyT0JJu3ClEO8Q51wDqutlaM/uc9WuVJwwjS42iPD8PdEbTCkeeEMoneifLQB1aTOcP0DhHjEpdwV5qNXrzxM06Ej5fL4A8WU+6VuwLMHSUf08MA8h57EwKnqudVLK9LuHJNdJCCqa1Bg8ME/yqaBvQbkzT5Ck="},{"h":"bbeea3cb98ab5","x":"gBCupbTH6Si41d7Iires9ydwv15Gz6eGZMNgoyWSLgVEmJcj8sdNZXvltqi49wKLlAMBv88h/pLF6kQiYyT+8zYMVkzBiYW9j7BQ/XyfgdF1gSFL9kCED+0aWF7HnQLxburiRj5NKqwzeUQ5oAYkHNIUVwtjjfw1AGM="}],"6D-8":[{"h":"4c13bbd0101e1","x":"42Wh8sXX1M6xiM+y6TzRHCUC8Xy/LikYGZpTiwhD4rk3IQyGPnq61t6Qv9g2OayjYnaFoP6C4Hc81dyefc2g7QqZTU5WmygLo3t2RYrZJ4yg69G7sU8SQrKaCHoq1WzzupSoa9GsgYlHu7FyPaP9L5jv"},{"h":"1ddd83269b8008","x":"FWK9wwLxyiyGdGIHTozmhaSWXpCFKwfdRBBMr/CDN5RygjRhk0FfiMh6vDWvWkvko4oazmtWClwZCKTD4QLg+m/0XTS65LG0cq9dcfgnOb8fUpw7ykq4H+aSv0nqgtND0Q0iPDM8ewti//ykIKaMFK9U"}],"6D-9":[{"h":"1d99764d4d651b","x":"TZYKtrO1/9gTgOLI1dgmsuAOemz9Bxh2N04ylHG/g2VpxqDc9ziTzblxRcnrjudq7AxTt7bUSN4oY5SgIwLBP1+EqYwDqLyOisUyaqqKiIkDNcIBeYL1Akl5QpQtlt3dXgZyAMeGer6X0BCp5ASHkt/wUihWh9tgUA=="},{"h":"1dcc8194123db7","x":"dP+qkFa+Nd5PfzHhdI3htrH0aQLYZKOEt0HjnF8251KmqZATcOBY7Ohef17kciz+QexLyOvWWTOIE7ifkgmwdhOWL2t6kBC9lApLkr0TSjTu7WOOitI55VDhgrfXzmkT8228xvFjo9NlHaDp4+J10uCvVT5VlWUNtA=="}],"6D-10":[{"h":"53660faa0eef3","x":"KKeFtzcvXUkDNgDcbK96oVQWj1KkQMizHc6biIfwZXHCWyJ+ZiA90QrJD9fuyaWzIGlsOwoTM+0njdwDxpBylaAYmDASqDcQdao3U9h21klaB5QBYJl+bE6EjvtcmIJemOyc/dbMYKsXi1x335thGGF1nsvcW/VN8OSlikcdOHFGaieT/yGjLRHdug=="},{"h":"1a797bdedf1456","x":"zasIEoH1dEi6C3YJQ3rsZVFSIhOKUb9Cwr3R32/BoZQR+r7lSeFpjzZS+mvvQbLZnhc3Mr9v83PQlQMik+9W+m5yXyzej+pwSPIvodL9vIMPY1J+PuZz+pN94DviqAzHC5hHvbNm+rzUGvaeK2jPv5sQQsZHg7XTfK7/erL5aCjUh2tnesZV+pvR4g=="}],"6D-11":[{"h":"9952c82463134","x":"ZRFyKsZenLiG17BLTd5rVjslh59MfyNQY72paLWSlYVxrDDF6EPdcvTVgFsrYFMBgNP16m653F8REMbq+qFD7PwkmKGjcQA2yfHaKhAJRuh3psasRnuF9wx9VEl2nUykRA/EZjwbHhaJVS4UYeCeNdqPUbir+rfpsis5vA=="},{"h":"167429e40f0990","x":"/Tfdb69fGbrBCJOdA+AXyLwvzGr3LxPqtBrhk97GU8Zohrt0I4eTeE1YRESHIKfL/6YKBYlG0fyb14/8NSPG5686/T8nS2e6JZqMl2TMHo/WFrcBCNgg93xEJJK98glEzhEHtGgFhjAKRnNbaCc+yXR2d8jrWbRaJlvqwg=="}],"6E-0":[{"h":"7c64510c6bbd8","x":"7Kbsj8cs94Fl3kz3lEV+QASA5zeudzT9/MyavESBsjG+3MZFYC6AqdOwAIoZ4h5rAL7I3/GK3huaoISfxA9ZTlET+WFO4DFaT0TfqWoHo5T2JbNcrQlVN1DnLqbGLzuuGkprXKENPPx6S6lknHXWcnf0+w5x+scPBDsXfHYMwA=="},{"h":"1b1f1125a306dc","x":"aSh3dAoVVwyDvbylj0F12thUFwSjjObqsTx/va7HsrzEEw/ULjXw93Ua8NP8KcZAVY3h2iAdiQNyW/iVo1/cEiVA6HzfSQrB3HZuqN3pj5NqHGhwNm/ttwDUYn8dP100DtOgXxZ8QVU+kNIAxtmhJdgkxmkW0GG6bBzKH6JILA=="}],"6E-1":[{"h":"1cd6be86e4dc08","x":"ogIiFnL/bPMi2qW+S9GFE+UakUrkt0+PFzijafFHe1hGSzNqNu65m+0aMQVIIgsMnMfh3Hxp6vJvWMOA8IFrUWLuDOKI1CDeQAT6GXaGa2b3JCotP6iG6qx+VncaMmFuNRkLLLCc2A1mgPHJjC0u3qNH/qGrpQ=="},{"h":"142ce090931685","x":"quz7kFJsWAiHldwaXj2E7ewu5VigEI3llFJ0NagH0jx/IhFmk7yClxKovrx5LfA8GNYw5wEDfr+9UAqfnn4ub0yRzVhNr0ws+FsPSLq4jAur17+Xj2MVcJ/gaApioqq6rWQrWp10/ixUFQcQjT8EZrPEA5WKxA=="}],"6E-2":[{"h":"1ac882a387434f","x":"wbS/dZpzhE9RLrcZCHQVW9gvg0h4yT2k5BMCQDlI5bHZnloLDDczSXcF9J9iHBkLieD8oUt8ox32yEfCJSNVJjxMeF9m+CUbKBHEjhGuFzrN+jee27ALV0vTGZIlNSHIIImIGz3+fv++G9rbqJG02nTg2AMkTovtnsSw4YjrIMKi+XXc19gYIFX8kLQ79p6YyDX+"},{"h":"16ce53c36e6cce","x":"LGbhW4GUsuh+q1owgatJaFHF8fPysTTkTyby3dl5EJrfoHcEcPLB8QA81wR6jISZFo0NQ4u5kE4YulVIHmW19azMg3Q0DUUEUjwUS8wvxMpa0ID9BgRsAjftXj69zn2unjn64IQJOnYVwwobKrb81sxK/zLzJ6q57zHazdea4Eix+KtT8zbv3b8ebU43zSWWH7CU"}],"6E-3":[{"h":"161a92c8143099","x":"0c43NClRCwjxBfGACdfhFnHgYHCOAfWxNuoKDAifKJQ5dKuQNSgUoK7pU4ddfBpy3S55/FWW4swNSGCz6DTm6BYvB6U3eKGoj6s6+yYacew3zQPww+ddS+x7yJOVR+oH9DG5h4+zi4+Jr+MSX/Yw5g+c+XkAZiIPfoP+qj3fZqbs"},{"h":"59431e0ad2188","x":"FivC0VZ9BVMNeVdDwk56WNifkmeMnCgxISl76cmFFsLdbjyCP+J4uQdHT6fcfkUFIJ60X47LMVpjSXLvT8a4cd7e7kXFJVtIMnE0MddUFYp5q55qgBe6CE4maK2TfpOeNGE7vDo1InNXfbMara8iv4ssV7vvTNAF1hL8YTnD+WSV"}],"6E-4":[{"h":"5bb767739ced5","x":"JFTOq7TLInHSo+Lhf90ZHFd2bEiz4lKmlDZK2ThMjcWyOVLxRBsWKrkOcFPi501dtANNFZ78Hokq3dRaKxxJ+xeoleX+mtDoLaTD6h1l0Wx4nITUH3kfZey5AvyYnFxa+QOBHWBdoJXw0/GlEHptomXZHXVGbqDKC4S7ZCjqbse1"},{"h":"d5d514b9d9809","x":"UN7SqxpHFv5PKRSBKDSYqI03o0rE+UBkhX8/ieQAnwF4smJnCkp9MxcCt69IEcz386DcdInFV0WKcVduzi5iLoxbT8sE9LXs5wcT78aHvwCAJDetwAjCpsYRYJrUy4icWQBu9h+NfZHO7SFMuJCaIKwFEEfWlkmXzbFZFNhoX08z"}],"6E-5":[{"h":"491be4ad45869","x":"ITgcWH/hIT1nSncYD83mG1jxGrrSgzdA2nL4U5Lj96chBowhHrLuk8GkiOM7HN4tyE780gA0f5BdC8EgC99DawTWbTClyV68AMPJ+p5F/gekjN5/Lb1TPCpY7+MEB7cTixKpqS3vuY1dxkXM4cYoCZ2GNvLbTNTz1PJB"},{"h":"169364e135c9bb","x":"6v7fZQZCCZwCV241gR/LO38UtwmlBONvlBTuJpH5Dd30/l/luQxAulrRxQ99Sr7/HR6cj9d65a+gxUw3GWcO5Up57uWqOnU4dMqeF6A/7X+YMsft6gPQBeTOvqFTmdIPT5cgNKI8DH4bDmRe5hyOJNecl2Av5Dh5WFCW"}],"6E-6":[{"h":"1d83dadcdb8a87","x":"L5kaCBfv6LIR1Oy8I6BJaptGq+UhGCWnvTloWE33o5Odqo9iJG1wOZLsqGGiTJDfkPAuUrIl/BitdCswizXgc4VMCSg40zfMdJ8JXFZMnQHcYN+w7/sIP2x+78/Ib9AKkWufyMurwliMgqLZl/XJOyFQo+yGe7vN+3poJwvFG++foYVIrCMIZ3cilou9Qw=="},{"h":"133881d6278e9f","x":"58XJ4mpE4BacOBqK2B8PF8jlD0EXhcb/vs393Yd2KyAlnp5J6h6XoOIaK70AKFP3lLFfsO1Y/98FWz8i2KssSxBMLCLEj2OaTWXHYjFyFEouujjE53cvlXNh8B0SsoVuiWiLeuoJpn7FFleKtf4FOck7lJcBk4usQSEXQY5QHOt/0BW8xbB7asSCJvEe4w=="},{"h":"312aaa36ab998","x":"vqvBNGbYglZoRsglPaSukAr9eu2VzzNQ4sBZN3A2eqz4AxhFdLO4L67aQ6d1psIhFvP4jRuabmcnTfPEFyRtkdWjR21Fr8c6Nn8HWqhpCCDR/7iNXEfspuBREkLtUwRVhP0MaPDEUw4rBj1D8Lcbm3h5b9WKeLq6bLC5pS6Vm3smO0uCQh4tRfn120oSNg=="}],"DEMO":[{"h":"13a066f88bac71","x":"tCZINrfckT5wNGJX/B/QIlI5cAzibXb4zl9tfntQIjmzvZq7MhaR9EY8nr3J826+k67BhWtT/BYstH83nFx1f+uWGpuTrMexBDAHdU4dMgr6m/XYeesLzfYS62FPqxARDAG92qETfYDPDA4A2JwI2CokEWo="}]}};
+/* The Great Race – GoGetter 3 Unit 2. Worlds: 1 comparatives, 2 superlatives, 3 too/enough/as…as, 4 mixed. */
+const WORLDS = [
+  { id: 1, name: "Speed City", tag: "Comparatives", art: "city" },
+  { id: 2, name: "Champion Stadium", tag: "Superlatives", art: "stadium" },
+  { id: 3, name: "The Tricky Track", tag: "too · not … enough · as … as", art: "track" },
+  { id: 4, name: "The Final Lap", tag: "Everything together!", art: "finish" }
+];
+
+const POWER = {
+  comp: { title: "Comparatives", lines: [
+    "Short adjectives: + <b>-er</b> → small → small<b>er</b>, fast → fast<b>er</b>",
+    "Ending in -e: + <b>-r</b> → nice → nice<b>r</b>",
+    "Short vowel + consonant: double it → big → bi<b>gg</b>er, hot → ho<b>tt</b>er",
+    "Ending in -y: <b>y → ier</b> → busy → bus<b>ier</b>, funny → funn<b>ier</b>",
+    "Long adjectives: <b>more</b> + adjective → <b>more</b> expensive",
+    "Irregular: good → <b>better</b>, bad → <b>worse</b>",
+    "Use <b>than</b>: A car is faster <b>than</b> a bike."
+  ]},
+  sup: { title: "Superlatives", lines: [
+    "<b>the</b> + adjective + <b>-est</b> → <b>the</b> small<b>est</b>, <b>the</b> nic<b>est</b>, <b>the</b> bi<b>gg</b>est, <b>the</b> bus<b>iest</b>",
+    "Long adjectives: <b>the most</b> + adjective → <b>the most</b> expensive",
+    "Irregular: good → <b>the best</b>, bad → <b>the worst</b>",
+    "Often with <b>in</b>: the tallest boy <b>in</b> the class."
+  ]},
+  tea: { title: "too · not … enough · as … as", lines: [
+    "<b>too</b> + adjective = more than we want → These apples are <b>too small</b>.",
+    "<b>not</b> + adjective + <b>enough</b> = less than we need → The list <b>isn't clear enough</b>.",
+    "<b>as</b> + adjective + <b>as</b> = the same → Mia is <b>as tall as</b> Leo.",
+    "<b>not as</b> + adjective + <b>as</b> = less → Mia <b>isn't as old as</b> Leo.",
+    "Same meaning: too slow = <b>not fast enough</b> · too cold = <b>not warm enough</b>"
+  ]},
+  mix: { title: "Final Lap: everything together", lines: [
+    "Two things → <b>comparative + than</b>: faster than, more exciting than",
+    "One is number one → <b>the + superlative</b>: the fastest, the most exciting",
+    "Too much → <b>too</b> · Not enough → <b>not … enough</b> · The same → <b>as … as</b>",
+    "Watch out: <b>as</b> tall <b>as</b> (not <s>as tall than</s>) · tall <b>enough</b> (not <s>enough tall</s>)"
+  ]}
+};
+
+const LEVELS = {
+  R: { name: "Regular", badge: "🥉", sheet: "Regular", info: "Easy level · about 20 minutes", xpc: 10, star: [10, 20, 30], bonus: 100 },
+  X: { name: "Expert", badge: "🥈", sheet: "Expert", info: "Book level · about 30 minutes", xpc: 20, star: [20, 40, 60], bonus: 250 },
+  L: { name: "Legend", badge: "🥇", sheet: "Legend", info: "Hardest level · about 35 minutes", xpc: 35, star: [35, 70, 100], bonus: 500 }
+};
+
+const MODES = {
+  R: { missions: [
+    { w: 1, p: "comp", type: "match", title: "Turbo Twins",
+      ask: "Match each adjective with its comparative form.",
+      pairs: [["small", "smaller"], ["big", "bigger"], ["nice", "nicer"], ["busy", "busier"], ["fast", "faster"], ["happy", "happier"], ["hot", "hotter"], ["cheap", "cheaper"]] },
+    { w: 1, p: "comp", type: "mcq", title: "Fast Lane Quiz",
+      ask: "Choose the correct answer.",
+      items: [
+        { q: "A car is ___ than a bike.", o: ["faster", "fast", "fastest"] },
+        { q: "My bag is ___ than your bag.", o: ["bigger", "biger", "more big"] },
+        { q: "This T-shirt is ___ than that one.", o: ["cheaper", "cheapest", "more cheap"] },
+        { q: "Tom is ___ than his sister.", o: ["taller", "tallest", "more tall"] },
+        { q: "Summer is ___ than winter.", o: ["hotter", "hoter", "hottest"] },
+        { q: "Cats are ___ than dogs.", o: ["smaller", "small", "smallest"] },
+        { q: "The red bag is bigger ___ the blue bag.", o: ["than", "that", "then"] },
+        { q: "My room is ___ than your room.", o: ["tidier", "tidyer", "more tidy"] }
+      ] },
+    { w: 2, p: "sup", type: "bank", title: "Champion Words",
+      ask: "Tap a gap, then tap the right superlative.",
+      bank: ["the fastest", "the oldest", "the cheapest", "the biggest", "the tallest", "the smallest"],
+      items: [
+        { t: "A cheetah is ___ animal in the world.", a: [["the fastest"]] },
+        { t: "Gran's bag is very old. It's ___ bag in the house.", a: [["the oldest"]] },
+        { t: "Everything is £1 in this shop! It's ___ shop in town.", a: [["the cheapest"]] },
+        { t: "An elephant is ___ animal at the zoo.", a: [["the biggest"]] },
+        { t: "My brother is 1.90 m. He's ___ person in my family.", a: [["the tallest"]] },
+        { t: "A mouse is ___ animal in the house.", a: [["the smallest"]] }
+      ] },
+    { w: 2, p: "sup", type: "tf", title: "Race Day Story",
+      ask: "Read the story. Are the sentences true or false?",
+      text: "Today is the school race day! There are three runners: Mia, Leo and Sam. Mia is twelve. Leo is older than Mia – he's thirteen. Sam is the youngest – he's only eleven. Leo is the tallest, but Mia is the fastest runner. Sam is slower than Mia, but he's faster than Leo. At the end, Mia is first, Sam is second and Leo is third. Leo is happy because he's got the funniest hat!",
+      items: [["Leo is older than Mia.", true], ["Sam is the oldest.", false], ["Mia is the fastest runner.", true], ["Leo is faster than Sam.", false], ["Sam is second.", true], ["Mia has got the funniest hat.", false]] },
+    { w: 3, p: "tea", type: "mcq", title: "Pit Stop Quiz",
+      ask: "Choose the correct word.",
+      items: [
+        { q: "This box is very heavy. I can't carry it. It's ___ heavy.", o: ["too", "enough", "as"] },
+        { q: "I can't reach the shelf. I'm not tall ___.", o: ["enough", "too", "as"] },
+        { q: "The water is ___ cold for swimming.", o: ["too", "enough"] },
+        { q: "This shirt isn't big ___ for me.", o: ["enough", "too"] },
+        { q: "Millie is ___ friendly as Rob.", o: ["as", "than", "so"] },
+        { q: "My bike isn't as fast ___ your bike.", o: ["as", "than", "that"] },
+        { q: "The music isn't loud ___. Turn it up!", o: ["enough", "too"] },
+        { q: "This bag is as expensive ___ that bag.", o: ["as", "than"] }
+      ] },
+    { w: 3, p: "tea", type: "match", title: "Flip Switch",
+      ask: "Same meaning! Match each 'too' phrase with a 'not … enough' phrase.",
+      pairs: [["too slow", "not fast enough"], ["too small", "not big enough"], ["too cold", "not warm enough"], ["too boring", "not interesting enough"], ["too short", "not tall enough"], ["too quiet", "not loud enough"]] },
+    { w: 4, p: "mix", type: "order", title: "Word Train",
+      ask: "Tap the words in the right order to build the sentence.",
+      items: [
+        { w: ["than", "is", "faster", "a", "car", "bike", "a", "."], a: ["A car is faster than a bike."] },
+        { w: ["the", "cheapest", "this", "is", "shop", "."], a: ["This is the cheapest shop."] },
+        { w: ["too", "these", "are", "small", "shoes", "."], a: ["These shoes are too small."] },
+        { w: ["as", "tall", "as", "Tom", "is", "Anna", "."], a: ["Anna is as tall as Tom.", "Tom is as tall as Anna."] },
+        { w: ["isn't", "the", "warm", "enough", "water", "."], a: ["The water isn't warm enough."] },
+        { w: ["best", "she", "is", "the", "player", "team", "in", "the", "."], a: ["She is the best player in the team."] }
+      ] },
+    { w: 4, p: "mix", type: "bank", title: "Final Lap Mix",
+      ask: "Tap a gap, then tap a word. You can use a word more than once.",
+      bank: ["than", "the", "as", "too", "enough", "more", "most"],
+      items: [
+        { t: "My sister is older ___ me.", a: [["than"]] },
+        { t: "This is ___ biggest cake in the shop!", a: [["the"]] },
+        { t: "Tom isn't ___ tall as his dad.", a: [["as"]] },
+        { t: "It's ___ hot today. Let's stay inside.", a: [["too"]] },
+        { t: "This film is ___ boring than that film.", a: [["more"]] },
+        { t: "She's ___ most famous singer in the world.", a: [["the"]] },
+        { t: "My phone is old. It isn't fast ___.", a: [["enough"]] },
+        { t: "This is the ___ expensive car in the race.", a: [["most"]] }
+      ] }
+  ]},
+  X: { missions: [
+    { w: 1, p: "comp", type: "sort", title: "Garage Sort",
+      ask: "-er / -est or more / most? Put each adjective in the right garage.",
+      buckets: ["-er / -est", "more / most"],
+      items: [["small", 0], ["expensive", 1], ["big", 0], ["boring", 1], ["cheap", 0], ["interesting", 1], ["fast", 0], ["dangerous", 1], ["nice", 0], ["beautiful", 1]] },
+    { w: 1, p: "comp", type: "gap", title: "Speed Builder",
+      ask: "Write the comparative form of the adjective.",
+      items: [
+        { t: "Harry is ___ (young) than George.", a: [["younger"]] },
+        { t: "George is ___ (funny) than Harry.", a: [["funnier"]] },
+        { t: "His clothes are ___ (stylish) than his brother's.", a: [["more stylish"]] },
+        { t: "A plane is ___ (fast) than a train.", a: [["faster"]] },
+        { t: "My room is ___ (big) than your room.", a: [["bigger"]] },
+        { t: "Maths is ___ (difficult) than Art.", a: [["more difficult"]] },
+        { t: "This pizza is ___ (good) than that pizza.", a: [["better"]] },
+        { t: "Today's weather is ___ (bad) than yesterday's.", a: [["worse"]] }
+      ] },
+    { w: 2, p: "sup", type: "gap", title: "Podium Words",
+      ask: "Write the superlative form. Don't forget 'the'!",
+      items: [
+        { t: "This is ___ (expensive) T-shirt in the shop.", a: [["the most expensive"]] },
+        { t: "Who is ___ (tall) student in your class?", a: [["the tallest"]] },
+        { t: "It's ___ (hot) day of the year!", a: [["the hottest"]] },
+        { t: "Gran's bag is ___ (old) bag in the house.", a: [["the oldest"]] },
+        { t: "Fluffy is ___ (clever) cat in the world.", a: [["the cleverest", "the most clever"]] },
+        { t: "This is ___ (good) film of the year.", a: [["the best"]] },
+        { t: "That was ___ (bad) day of my life!", a: [["the worst"]] },
+        { t: "The cheetah is ___ (fast) animal in the world.", a: [["the fastest"]] }
+      ] },
+    { w: 2, p: "sup", type: "short", title: "Kart Race Report",
+      ask: "Read the report. Write short answers.",
+      text: "Welcome to the Kids' Kart Race! Four drivers are in the final. Ben's kart is red. It's the newest kart in the race, but it isn't the fastest. Zoe's kart is blue. It's older than Ben's kart, but it's faster. Ali's kart is green. It's the oldest kart, and it's the slowest. Lily's kart is yellow. It's the fastest kart of all! Lily is the youngest driver – she's only ten – and she's the happiest person here today because she's the winner!",
+      items: [
+        { q: "Whose kart is the newest?", k: [["ben"]], show: "Ben's (the red kart)." },
+        { q: "Is Zoe's kart older or newer than Ben's?", k: [["older"]], show: "It's older." },
+        { q: "Whose kart is the slowest?", k: [["ali"]], show: "Ali's (the green kart)." },
+        { q: "Who is the youngest driver?", k: [["lily"]], show: "Lily." },
+        { q: "What colour is the fastest kart?", k: [["yellow"]], show: "Yellow." }
+      ] },
+    { w: 3, p: "tea", type: "bankstory", title: "Pit Crew Talk",
+      ask: "Tap a gap, then tap a word to complete the dialogue. You can use a word more than once.",
+      bank: ["too", "enough", "as", "than", "isn't"],
+      lines: [
+        ["Mia", "My new helmet is ___ small!"],
+        ["Leo", "Yes, it's not big ___."],
+        ["Zoe", "This new tablet isn't ___ fast as my old tablet."],
+        ["Ben", "You're right. It's ___ slow!"],
+        ["Mia", "The music in the garage isn't loud ___."],
+        ["Leo", "Is this bag ___ expensive as that one?"],
+        ["Zoe", "No. It's cheaper ___ that one."],
+        ["Ben", "Brrr! This water ___ warm enough for a shower!"]
+      ],
+      a: [["too"], ["enough"], ["as"], ["too"], ["enough"], ["as"], ["than"], ["isn't"]] },
+    { w: 3, p: "tea", type: "write", title: "Neck and Neck",
+      ask: "Write a sentence with as … as or not as … as. Start with the name given.",
+      items: [
+        { q: "Leo is older than Mia. → Mia …", a: ["Mia isn't as old as Leo"] },
+        { q: "Leo and Mia are friendly. → Mia …", a: ["Mia is as friendly as Leo"] },
+        { q: "Zoe is stronger than Ben. → Ben …", a: ["Ben isn't as strong as Zoe"] },
+        { q: "Ben is faster than Zoe. → Zoe …", a: ["Zoe isn't as fast as Ben"] },
+        { q: "Ben and Zoe are both 1.50 m tall. → Zoe …", a: ["Zoe is as tall as Ben"] },
+        { q: "Your bike is more expensive than my bike. → My bike …", a: ["My bike isn't as expensive as your bike", "My bike isn't as expensive as yours"] }
+      ] },
+    { w: 4, p: "mix", type: "mcq", title: "Final Lap Quiz",
+      ask: "Choose the correct answer.",
+      items: [
+        { q: "Russia is ___ country in the world.", o: ["the biggest", "bigger", "the most big"] },
+        { q: "This is ___ book on my shelf!", o: ["the most interesting", "the interestingest", "more interesting"] },
+        { q: "My dog isn't ___ my cat.", o: ["as clever as", "as clever than", "cleverer as"] },
+        { q: "I can't wear these jeans. They're ___.", o: ["too small", "small enough", "enough small"] },
+        { q: "Ben is ___ at football than me.", o: ["better", "gooder", "best"] },
+        { q: "This test was ___ than the last one!", o: ["worse", "badder", "worst"] },
+        { q: "Your house is ___ to school than my house.", o: ["closer", "more close", "closest"] },
+        { q: "She isn't old ___ to drive a car.", o: ["enough", "too", "as"] }
+      ] },
+    { w: 4, p: "mix", type: "order", title: "Word Train",
+      ask: "Tap the words in the right order to build the sentence.",
+      items: [
+        { w: ["I'm", "not", "as", "tall", "as", "my", "brother", "."], a: ["I'm not as tall as my brother."] },
+        { w: ["the", "most", "this", "is", "dangerous", "road", "in", "town", "."], a: ["This is the most dangerous road in town."] },
+        { w: ["too", "it's", "to", "cold", "swim", "."], a: ["It's too cold to swim."] },
+        { w: ["aren't", "enough", "the", "apples", "red", "."], a: ["The apples aren't red enough."] },
+        { w: ["more", "than", "Science", "is", "interesting", "History", "."], a: ["Science is more interesting than History.", "History is more interesting than Science."] },
+        { w: ["the", "who", "best", "is", "player", "your", "team", "in", "?"], a: ["Who is the best player in your team?"] }
+      ] }
+  ]},
+  L: { missions: [
+    { w: 1, p: "comp", type: "gap", title: "Turbo Spelling",
+      ask: "Write the comparative. Watch the spelling!",
+      items: [
+        { t: "My new phone is ___ (thin) than my old one.", a: [["thinner"]] },
+        { t: "Today is ___ (sunny) than yesterday.", a: [["sunnier"]] },
+        { t: "This game is ___ (exciting) than that one.", a: [["more exciting"]] },
+        { t: "The new mall is ___ (busy) than the old one.", a: [["busier"]] },
+        { t: "Your handwriting is ___ (bad) than mine!", a: [["worse"]] },
+        { t: "My grandad is ___ (old) than my grandma.", a: [["older"]] },
+        { t: "Football is ___ (popular) than tennis in Turkey.", a: [["more popular"]] },
+        { t: "I feel ___ (good) today than yesterday.", a: [["better"]] }
+      ] },
+    { w: 1, p: "comp", type: "write", title: "Bug Hunter",
+      ask: "Each sentence has one mistake. Write the correct sentence.",
+      items: [
+        { q: "My bag is more big than yours.", a: ["My bag is bigger than yours"] },
+        { q: "Leo is taller that Mia.", a: ["Leo is taller than Mia"] },
+        { q: "This T-shirt is more cheaper than that one.", a: ["This T-shirt is cheaper than that one", "This T shirt is cheaper than that one"] },
+        { q: "Maths is more easy than English.", a: ["Maths is easier than English"] },
+        { q: "My dad is gooder at cooking than my mum.", a: ["My dad is better at cooking than my mum"] },
+        { q: "My cousin is more happy than me today.", a: ["My cousin is happier than me today"] }
+      ] },
+    { w: 2, p: "sup", type: "story", title: "Mega Mall",
+      ask: "Complete the text. Write the comparative or superlative form.",
+      text: "Welcome to the Mega Mall – it's ___ (big) mall in our city! There are 200 shops. The sports shop is ___ (popular) shop here. Its trainers are ___ (cheap) than the trainers in other shops. The bookshop is ___ (quiet) place in the mall. The food court is ___ (busy) place, especially at lunchtime! The new toy shop is ___ (expensive) than the old one, but its toys are ___ (good). For me, the cinema on the top floor is ___ (exciting) place of all!",
+      a: [["the biggest"], ["the most popular"], ["cheaper"], ["the quietest"], ["the busiest"], ["more expensive"], ["better"], ["the most exciting"]] },
+    { w: 2, p: "sup", type: "write", title: "Transform: Top Spot",
+      ask: "Rewrite the sentence with the word in brackets. Keep the same meaning!",
+      items: [
+        { q: "No shop is cheaper than this one. (cheapest)", a: ["This shop is the cheapest", "This is the cheapest shop", "This shop is the cheapest shop", "This shop is the cheapest one"] },
+        { q: "Leo is taller than Mia and Sam. (tallest)", a: ["Leo is the tallest", "Leo is the tallest of the three", "Leo is the tallest of them"] },
+        { q: "My bag is bigger than your bag. (smaller)", a: ["Your bag is smaller than my bag", "Your bag is smaller than mine"] },
+        { q: "Tom is older than Ana. (younger)", a: ["Ana is younger than Tom"] },
+        { q: "The red car is faster than all the other cars. (fastest)", a: ["The red car is the fastest", "The red car is the fastest car", "The red car is the fastest of all"] },
+        { q: "This film is more boring than that film. (interesting)", a: ["That film is more interesting than this film", "That film is more interesting than this one", "That film is more interesting than this"] }
+      ] },
+    { w: 3, p: "tea", type: "write", title: "Transform: Too or Enough?",
+      ask: "Rewrite the sentence with the word in brackets. Keep the same meaning!",
+      items: [
+        { q: "This tablet is too slow. (fast)", a: ["This tablet isn't fast enough", "It isn't fast enough"] },
+        { q: "The water isn't warm enough. (cold)", a: ["The water is too cold", "It is too cold"] },
+        { q: "These shoes are too small. (big)", a: ["These shoes aren't big enough", "They aren't big enough"] },
+        { q: "The music isn't loud enough. (quiet)", a: ["The music is too quiet", "It is too quiet"] },
+        { q: "This book is too boring. (interesting)", a: ["This book isn't interesting enough", "It isn't interesting enough"] },
+        { q: "I'm too short to play basketball. (tall)", a: ["I'm not tall enough to play basketball", "I am not tall enough to play basketball"] }
+      ] },
+    { w: 3, p: "tea", type: "write", title: "Transform: Neck and Neck",
+      ask: "Rewrite the sentence with as … as or not as … as. Keep the same meaning!",
+      items: [
+        { q: "Leo is older than Mia. → Mia …", a: ["Mia isn't as old as Leo"] },
+        { q: "Ben and Zoe are both 12 years old. → Ben …", a: ["Ben is as old as Zoe"] },
+        { q: "Cats are cleverer than fish. → Fish …", a: ["Fish aren't as clever as cats"] },
+        { q: "The red bag and the blue bag are both £20. → The red bag …", a: ["The red bag is as expensive as the blue bag", "The red bag is as cheap as the blue bag", "The red bag is as expensive as the blue one", "The red bag is as cheap as the blue one"] },
+        { q: "A bike is slower than a car. → A bike …", a: ["A bike isn't as fast as a car"] },
+        { q: "My phone is cheaper than your phone. → Your phone …", a: ["Your phone isn't as cheap as my phone", "Your phone isn't as cheap as mine"] }
+      ] },
+    { w: 4, p: "mix", type: "write", title: "Bug Hunter Pro",
+      ask: "Each sentence has one mistake. Write the correct sentence.",
+      items: [
+        { q: "This box is enough heavy.", a: ["This box is heavy enough"] },
+        { q: "Mia is as tall than Leo.", a: ["Mia is as tall as Leo"] },
+        { q: "It's the most hot day of the year.", a: ["It's the hottest day of the year"] },
+        { q: "The tea is to hot.", a: ["The tea is too hot"] },
+        { q: "He is the better player in the team.", a: ["He is the best player in the team"] },
+        { q: "My room isn't enough big.", a: ["My room isn't big enough"] }
+      ] },
+    { w: 4, p: "mix", type: "free", title: "Your Race Diary",
+      ask: "Write about YOU. Finish each sentence (at least 4 words). Your teacher will read them!",
+      items: [
+        { q: "Compare yourself and a friend (comparative):", s: "I am " },
+        { q: "The best or most … thing in your life (superlative):", s: "The best " },
+        { q: "Something that is too … or not … enough:", s: "My " },
+        { q: "Two things that are (not) as … as each other:", s: "" }
+      ] }
+  ]}
+};
+
+const LOGO = "data:image/webp;base64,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";
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdnFqMc6IuegPbELHA_Y4Ef98JR_LpHUTNSaAGVq9C-YlAt0g/formResponse";
+const F = {"name": "entry.84255518", "cls": "entry.1137484725", "xp": "entry.2034152187", "level": "entry.1832096875", "correct": "entry.546249971", "wrong": "entry.175801358", "score": "entry.1359449764", "team": "entry.2080871554", "writing": "entry.1671835570"};
+</script>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const app = $("#app"), layer = $("#layer");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function cyrb53(s, seed) { let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909); return 4294967296 * (2097151 & h2) + (h1 >>> 0); }
+function mul(a) { return () => { a = (a + 0x6D2B79F5) | 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return (t ^ (t >>> 14)) >>> 0; }; }
+const hkey = s => cyrb53(s, 1913).toString(16);
+function dec(b64, key) { const k = cyrb53(key, 7331); const g = mul(((k % 4294967296) ^ Math.floor(k / 4294967296)) >>> 0); const bin = atob(b64); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) ^ (g() & 255); return JSON.parse(new TextDecoder().decode(out)); }
+const TRM = { "İ": "i", "I": "i", "ı": "i", "Ş": "s", "ş": "s", "Ğ": "g", "ğ": "g", "Ü": "u", "ü": "u", "Ö": "o", "ö": "o", "Ç": "c", "ç": "c", "Â": "a", "â": "a", "Î": "i", "î": "i", "Û": "u", "û": "u" };
+const nameNorm = s => s.replace(/[İIıŞşĞğÜüÖöÇçÂâÎîÛû]/g, c => TRM[c]).toLowerCase().replace(/[^a-z]+/g, " ").trim().split(/\s+/).filter(Boolean);
+/* answer normaliser: case, punctuation, contractions, Turkish keyboard letters */
+function nrm(s) {
+  s = String(s).replace(/[ıİ]/g, "i").toLowerCase().replace(/[’‘`´]/g, "'");
+  s = s.replace(/\bcan'?t\b/g, "can not").replace(/\bcannot\b/g, "can not").replace(/\bwon'?t\b/g, "will not").replace(/n't\b/g, " not");
+  s = s.replace(/\b(did|do|does|has|have|had|is|are|was|were)nt\b/g, "$1 not");
+  s = s.replace(/'ve\b/g, " have").replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ll\b/g, " will").replace(/'s\b/g, " has");
+  return s.replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+}
+const same = (x, list) => list.some(a => nrm(a) === nrm(x));
+function seeded(str) { return mul(cyrb53(str, 99) >>> 0); }
+function shuffle(arr, key) { const r = seeded(key), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() % (i + 1);[a[i], a[j]] = [a[j], a[i]]; } return a; }
+const isPunct = w => /^[?.!,]+$/.test(w);
+const gapsIn = t => t.split("___").length - 1;
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+function confetti() { const c = document.createElement("div"); c.className = "confetti"; const cols = ["#ffd23f", "#ff8a3d", "#21c7be", "#7b5cff", "#38c172", "#ff5a5f"]; let h = ""; for (let i = 0; i < 70; i++) h += `<i style="left:${Math.random() * 100}%;background:${cols[i % 6]};animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s"></i>`; c.innerHTML = h; document.body.appendChild(c); setTimeout(() => c.remove(), 4800); }
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }, del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
+
+/* ---------- art ---------- */
+const CAR = (body, dark, num, stripe) => `<g><path d="M14 64h72" stroke="#0002" stroke-width="6" stroke-linecap="round"/><path d="M8 60l6-12q4-6 12-7l12-1 8-10q3-3 8-3h14q5 0 8 4l6 9 10 3q8 2 8 10v7H8z" fill="${body}"/><path d="M8 60h88v4q0 4-4 4H12q-4 0-4-4z" fill="${dark}"/><path d="M48 31q3-3 8-3h14q5 0 8 4l5 8H44z" fill="#bfe9ff"/><path d="M60 28v12" stroke="${dark}" stroke-width="3"/><circle cx="54" cy="34" r="7" fill="#fff"/><rect x="50" y="32" width="9" height="4" rx="2" fill="#1f1a3d"/><path d="M4 44h12v6H6z" fill="${dark}"/><path d="M18 52h70" stroke="${stripe}" stroke-width="4"/><circle cx="36" cy="51" r="7" fill="#fff"/><text x="36" y="54.5" font-size="9" font-weight="800" text-anchor="middle" fill="#1f1a3d" font-family="Arial">${num}</text><circle cx="28" cy="68" r="11" fill="#1f1a3d"/><circle cx="28" cy="68" r="5" fill="#c7cdf5"/><circle cx="78" cy="68" r="11" fill="#1f1a3d"/><circle cx="78" cy="68" r="5" fill="#c7cdf5"/></g>`;
+const AV = {
+  red: ["Red Rocket", CAR("#ff5a5f", "#c43c40", 1, "#fff")],
+  blue: ["Blue Bolt", CAR("#3d8bff", "#2563c9", 7, "#ffd23f")],
+  green: ["Green Gecko", CAR("#38c172", "#23864d", 3, "#fff")],
+  yellow: ["Yellow Flash", CAR("#ffd23f", "#d1a514", 9, "#1f1a3d")],
+  purple: ["Purple Storm", CAR("#7b5cff", "#4a2fc7", 5, "#21c7be")],
+  orange: ["Orange Fire", CAR("#ff8a3d", "#c95a17", 8, "#fff")]
+};
+const avSvg = k => `<svg viewBox="0 0 100 82" aria-hidden="true">${(AV[k] || AV.red)[1]}</svg>`;
+const ANIMAL = { fox: "🦊", owl: "🦉", lion: "🦁", dolphin: "🐬", wolf: "🐺", panda: "🐼", eagle: "🦅", penguin: "🐧", koala: "🐨", tiger: "🐯", turtle: "🐢", parrot: "🦜" };
+const FLAG = (x, y, s) => { let r = ""; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) r += `<rect x="${x + i * s}" y="${y + j * s}" width="${s}" height="${s}" fill="${(i + j) % 2 ? "#1f1a3d" : "#fff"}"/>`; return r; };
+const PORTAL = `<svg class="portal" viewBox="0 0 300 220" aria-hidden="true"><ellipse cx="150" cy="150" rx="140" ry="52" fill="#3a2a8a"/><ellipse cx="150" cy="150" rx="140" ry="52" fill="none" stroke="#ffd23f" stroke-width="6" stroke-dasharray="18 12"/><ellipse cx="150" cy="150" rx="96" ry="30" fill="#2b1f73"/><g><path d="M60 40v60" stroke="#fff" stroke-width="4"/>${FLAG(62, 40, 10)}</g><path d="M236 34v66" stroke="#fff" stroke-width="4"/>${FLAG(238, 34, 10)}<path d="M128 58h44v24q0 20-22 22-22-2-22-22z" fill="#ffd23f"/><path d="M128 64h-12q0 18 14 18M172 64h12q0 18-14 18" stroke="#ffd23f" stroke-width="6" fill="none"/><rect x="142" y="104" width="16" height="12" fill="#d1a514"/><rect x="130" y="116" width="40" height="10" rx="3" fill="#ffd23f"/><text x="150" y="88" font-size="22" font-weight="800" text-anchor="middle" fill="#c95a17" font-family="Arial">1</text><g transform="translate(70 140) scale(.9)">${CAR("#ff5a5f", "#c43c40", 1, "#fff")}</g><g transform="translate(150 150) scale(.75)">${CAR("#3d8bff", "#2563c9", 7, "#ffd23f")}</g><path d="M40 160h20M30 172h24M244 150h18" stroke="#ffffff70" stroke-width="5" stroke-linecap="round"/></svg>`;
+const WART = {
+  city: `<svg viewBox="0 0 700 200" aria-hidden="true"><rect width="700" height="200" fill="#3d8bff"/><circle cx="600" cy="50" r="30" fill="#ffd23f"/><g fill="#2563c9"><rect x="20" y="60" width="60" height="100"/><rect x="90" y="30" width="50" height="130"/><rect x="150" y="80" width="70" height="80"/><rect x="430" y="40" width="60" height="120"/><rect x="500" y="90" width="50" height="70"/><rect x="560" y="70" width="70" height="90"/><rect x="640" y="100" width="60" height="60"/></g><g fill="#bfe9ff" opacity=".7"><rect x="100" y="45" width="10" height="10"/><rect x="120" y="45" width="10" height="10"/><rect x="100" y="70" width="10" height="10"/><rect x="120" y="95" width="10" height="10"/><rect x="445" y="55" width="10" height="10"/><rect x="465" y="80" width="10" height="10"/><rect x="445" y="105" width="10" height="10"/></g><rect y="150" width="700" height="50" fill="#2b2650"/><path d="M0 175h700" stroke="#ffd23f" stroke-width="5" stroke-dasharray="36 24"/><g transform="translate(250 118) scale(.85)">${CAR("#ff5a5f", "#c43c40", 1, "#fff")}</g><g transform="translate(360 128) scale(.7)">${CAR("#38c172", "#23864d", 3, "#fff")}</g><path d="M200 140h40M210 128h30" stroke="#ffffffaa" stroke-width="5" stroke-linecap="round"/></svg>`,
+  stadium: `<svg viewBox="0 0 700 200" aria-hidden="true"><rect width="700" height="200" fill="#ff8a3d"/><path d="M0 90Q350 10 700 90V200H0z" fill="#c95a17"/><g fill="#ffd9bd"><circle cx="80" cy="90" r="5"/><circle cx="110" cy="80" r="5"/><circle cx="140" cy="72" r="5"/><circle cx="560" cy="72" r="5"/><circle cx="590" cy="80" r="5"/><circle cx="620" cy="90" r="5"/><circle cx="170" cy="66" r="5"/><circle cx="530" cy="66" r="5"/></g><path d="M0 140h700v60H0z" fill="#38c172"/><rect x="260" y="120" width="60" height="50" fill="#c7cdf5"/><rect x="320" y="96" width="60" height="74" fill="#ffd23f"/><rect x="380" y="132" width="60" height="38" fill="#ffa94d"/><g font-family="Arial" font-weight="800" font-size="30" text-anchor="middle" fill="#1f1a3d"><text x="290" y="156">2</text><text x="350" y="146">1</text><text x="410" y="162">3</text></g><path d="M332 52h36v18q0 16-18 18-18-2-18-18z" fill="#ffd23f" stroke="#fff" stroke-width="3"/><rect x="344" y="88" width="12" height="8" fill="#ffd23f"/></svg>`,
+  track: `<svg viewBox="0 0 700 200" aria-hidden="true"><rect width="700" height="200" fill="#21c7be"/><path d="M0 170Q180 90 350 140T700 110V200H0z" fill="#2b2650"/><path d="M0 182Q180 102 350 152T700 122" stroke="#fff" stroke-width="4" stroke-dasharray="20 16" fill="none"/><path d="M350 40v70" stroke="#1f1a3d" stroke-width="8"/><path d="M250 50h200" stroke="#1f1a3d" stroke-width="8" stroke-linecap="round"/><path d="M250 50l-30 50h60zM450 50l-30 50h60z" fill="#ffd23f" stroke="#1f1a3d" stroke-width="4"/><text x="250" y="92" font-size="18" font-weight="800" text-anchor="middle" fill="#1f1a3d" font-family="Arial">TOO</text><text x="450" y="92" font-size="14" font-weight="800" text-anchor="middle" fill="#1f1a3d" font-family="Arial">ENOUGH</text><g fill="#ff8a3d"><path d="M80 150l14-36 14 36z"/><path d="M600 120l12-30 12 30z"/><path d="M640 118l12-30 12 30z"/></g><g fill="#fff"><rect x="84" y="132" width="20" height="5"/><rect x="604" y="105" width="16" height="4"/><rect x="644" y="103" width="16" height="4"/></g></svg>`,
+  finish: `<svg viewBox="0 0 700 200" aria-hidden="true"><rect width="700" height="200" fill="#7b5cff"/><g fill="#ffd23f"><path d="M80 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M620 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M560 90l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g><rect y="140" width="700" height="60" fill="#2b2650"/><path d="M230 40v120M470 40v120" stroke="#fff" stroke-width="10"/>${(() => { let r = ""; for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) r += `<rect x="${230 + i * 20}" y="${40 + j * 20}" width="20" height="20" fill="${(i + j) % 2 ? "#1f1a3d" : "#fff"}"/>`; return r; })()}<text x="350" y="100" font-size="28" font-weight="800" text-anchor="middle" fill="#ffd23f" font-family="Arial">FINISH</text>${(() => { let r = ""; for (let i = 0; i < 35; i++) for (let j = 0; j < 2; j++) r += `<rect x="${i * 20}" y="${170 + j * 15}" width="20" height="15" fill="${(i + j) % 2 ? "#1f1a3d" : "#fff"}"/>`; return r; })()}<g transform="translate(300 112) scale(.8)">${CAR("#ffd23f", "#d1a514", 9, "#1f1a3d")}</g></svg>`
+};
+/* ---------- state ---------- */
+let U = null;      // { rec, key }
+let ST = null;     // saved progress
+let UI = {};
+const MDS = ["R", "X", "L"];
+const blank = () => ({ av: null, R: { m: {}, d: {} }, X: { m: {}, d: {} }, L: { m: {}, d: {} }, rw: null });
+const RANKS = [[0, "Rookie", "🚦"], [300, "Rising Star", "🌟"], [1000, "Pro", "🏎️"], [2200, "Champion", "🏆"], [4000, "Master", "👑"]];
+const rankOf = x => { let r = RANKS[0]; for (const k of RANKS) if (x >= k[0]) r = k; return r; };
+const nextRank = x => RANKS.find(k => k[0] > x);
+const missionXP = (md, c, s) => c * LEVELS[md].xpc + LEVELS[md].star[s - 1];
+const skey = () => "gr6:" + U.rec.sid;
+function save() { store.set(skey(), ST); }
+function totalXP() { let x = 0; for (const md of MDS) { for (const k in ST[md].m) x += ST[md].m[k].xp || 0; if (ST[md].res) x += LEVELS[md].bonus; } return x; }
+const modeDone = md => MODES[md].missions.every((_, i) => ST[md].m[i]);
+const doneCount = md => MODES[md].missions.filter((_, i) => ST[md].m[i]).length;
+const anyDone = () => MDS.some(modeDone);
+const clsLabel = c => c === "5A" ? "5/A" : c === "5B" ? "5/B" : c;
+
+function tryLogin(raw) {
+  const toks = nameNorm(raw);
+  if (toks.length < 2) return null;
+  const v = toks.slice().sort().join(" ");
+  const blob = DATA.logins[hkey(v)];
+  if (!blob) return null;
+  try { return { rec: dec(blob, v), key: v }; } catch (e) { return null; }
+}
+function start(u) {
+  U = u; store.set("gr6:last", u.key);
+  ST = Object.assign(blank(), store.get(skey()) || {});
+  for (const md of MDS) if (modeDone(md) && !ST[md].res) finishModeQuiet(md);
+  retrySend();
+  if (!ST.av) viewAvatar(); else viewHub();
+}
+
+/* ---------- results to teacher ---------- */
+function send(md) {
+  if (U.rec.teacher) return;
+  const r = ST[md].res; if (!r) return;
+  const body = new URLSearchParams();
+  body.append(F.name, U.rec.n); body.append(F.cls, clsLabel(U.rec.c)); body.append(F.level, LEVELS[md].sheet);
+  body.append(F.correct, r.c); body.append(F.wrong, r.t - r.c); body.append(F.score, r.p);
+  body.append(F.team, U.rec.num); body.append(F.writing, r.wr || ""); body.append(F.xp, totalXP());
+  ST[md].pend = true; save();
+  fetch(FORM, { method: "POST", mode: "no-cors", body }).then(() => { ST[md].pend = false; ST[md].sent = true; save(); }).catch(() => { });
+}
+function retrySend() { for (const md of MDS) if (ST[md].pend && !U.rec.teacher) send(md); }
+window.addEventListener("online", () => { if (U && ST) retrySend(); });
+
+/* ---------- screens ---------- */
+function topBar() {
+  return `${U.rec.teacher ? '<div class="teacherbar">TEACHER TEST MODE · results are not sent · all missions open</div>' : ""}
+  <div class="top"><div class="av">${avSvg(ST.av)}</div><div class="who">${esc(U.rec.n)}<small>${rankOf(totalXP())[2]} ${rankOf(totalXP())[1]} · ${esc(clsLabel(U.rec.c))}</small></div><div class="xp">⚡ ${totalXP()} XP</div></div>`;
+}
+
+function viewLogin(msg) {
+  const last = store.get("gr6:last");
+  let back = "";
+  if (last && DATA.logins[hkey(last)]) { try { const r = dec(DATA.logins[hkey(last)], last); back = `<div class="card login" style="margin-bottom:14px;text-align:center"><b style="font-size:19px">Welcome back, ${esc(r.n.split(" ")[0])}! 👋</b><div class="row"><button class="btn green" data-act="resume">CONTINUE ▶</button><button class="btn ghost" style="color:var(--ink);background:#efeaff" data-act="notme">Not you?</button></div></div>`; } catch (e) { } }
+  app.innerHTML = `<div class="hero">
+    <div class="logo"><img src="${LOGO}" alt="Özel PEV Okulları"></div>
+    ${PORTAL}
+    <h1 class="title">THE GREAT RACE</h1>
+    <div class="sub">English · 6th Grade · Comparatives &amp; Superlatives</div>
+    ${back}
+    <form class="card login" id="lf" autocomplete="off">
+      <label for="nm">Type your name and surname</label>
+      <input class="field" id="nm" autocapitalize="words" spellcheck="false" placeholder="e.g. Ali Turgut">
+      <div class="err" id="er">${msg ? esc(msg) : ""}</div>
+      <button class="btn big" type="submit">START YOUR ENGINE 🏁</button>
+    </form>
+    <div class="tags"><span class="tag">🥉🥈🥇 3 levels</span><span class="tag">⚡ XP &amp; ranks</span><span class="tag">🔑 a secret code</span></div>
+    <div class="foot">Your progress is saved on this device.</div></div>`;
+  $("#lf").onsubmit = e => { e.preventDefault(); const u = tryLogin($("#nm").value); if (u) start(u); else { $("#er").textContent = "Hmm, we can't find this name. Check the spelling and try again!"; } };
+  const r = app.querySelector('[data-act="resume"]'); if (r) r.onclick = () => { const u = tryLogin(last); if (u) start(u); };
+  const n = app.querySelector('[data-act="notme"]'); if (n) n.onclick = () => { store.del("gr6:last"); viewLogin(); };
+}
+
+function viewAvatar() {
+  let pick = ST.av || null;
+  const draw = () => {
+    app.innerHTML = `<div class="hero"><h1 class="title" style="font-size:clamp(34px,8vw,52px)">CHOOSE YOUR RACE CAR</h1>
+      <div class="sub">Hi ${esc(U.rec.n.split(" ")[0])}! Which car will you drive?</div></div>
+      <div class="avgrid">${Object.keys(AV).map(k => `<button class="avpick ${pick === k ? "on" : ""}" data-av="${k}">${avSvg(k)}<span>${AV[k][0]}</span></button>`).join("")}</div>
+      <button class="btn big" id="go" ${pick ? "" : "disabled"}>LET'S GO! ▶</button>`;
+    app.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { pick = b.dataset.av; draw(); });
+    $("#go").onclick = () => { ST.av = pick; save(); viewHub(); };
+  };
+  draw();
+}
+
+function codeBox() {
+  const r = U.rec;
+  const partner = r.size === 3 ? "your 2 teammates" : "your partner";
+  return `<div class="card codebox">
+    <div class="lbl">YOUR TEAM NUMBER</div><div class="bignum">${r.teacher ? "00" : r.num}</div>
+    <div class="lbl" style="margin-top:8px">YOUR SECRET WORD</div><div class="word">${esc(r.w)}</div>
+    <ol class="steps">
+      <li><span>At school, find ${r.size === 3 ? "the 2 classmates" : "the classmate"} with team number <b>${r.teacher ? "00" : r.num}</b>.</span></li>
+      <li><span>Swap secret words with ${partner}.</span></li>
+      <li><span>Come back here and tap <b>UNLOCK MY REWARD</b>.</span></li>
+    </ol>
+    ${r.teacher ? '<p class="muted" style="margin:10px 0 0">Teacher demo: type <b>TEST</b> as your partner\'s word.</p>' : ""}
+    <div class="row">${ST.rw ? '<button class="btn teal" data-go="reward">SEE MY TEAM CARD 🏆</button>' : '<button class="btn teal" data-go="unlock">UNLOCK MY REWARD 🔑</button>'}</div></div>`;
+}
+
+function rankBox() {
+  const x = totalXP(), r = rankOf(x), n = nextRank(x);
+  const pct = n ? Math.round((x - r[0]) / (n[0] - r[0]) * 100) : 100;
+  return `<div class="rankbox"><div class="rk">${r[2]}</div><div style="flex:1"><b>${r[1]}</b><div class="bar"><i style="width:${pct}%"></i></div><small>${n ? `${n[0] - x} XP to ${n[2]} ${n[1]}` : "Top rank! You are a Master!"}</small></div></div>`;
+}
+function badges() { return MDS.filter(modeDone).map(md => LEVELS[md].badge).join(" "); }
+function viewHub() {
+  UI = {};
+  const card = md => {
+    const M = MODES[md], L = LEVELS[md], n = doneCount(md), tot = M.missions.length, done = n === tot;
+    return `<button class="mode ${md}" data-mode="${md}"><span class="ico">${L.badge}</span><h3>${L.name}</h3><p>${L.info}</p>
+      <p class="xpinfo">⚡ ${L.xpc} XP per correct answer · +${L.bonus} XP finish bonus</p>
+      <div class="bar"><i style="width:${Math.round(n / tot * 100)}%"></i></div>
+      <p style="margin:6px 0 0">${done ? "✅ Finished! " + ST[md].res.p + "%" : n + " / " + tot + " laps"}</p>
+      <span class="go">${done ? "REPLAY TRACK" : n ? "CONTINUE ▶" : "START ▶"}</span></button>`;
+  };
+  app.innerHTML = `${topBar()}${rankBox()}
+    <h2 class="white" style="font-size:30px;margin:14px 0 4px">Choose your level, racer!</h2>
+    <p class="white" style="margin:0 0 14px;opacity:.9;font-weight:700">Finish any level to win the race and get your <b style="color:var(--sun)">secret code</b>. Harder levels give more XP. You can play all three!</p>
+    <div class="modes">${MDS.map(card).join("")}</div>
+    ${anyDone() ? codeBox() : `<div class="card codebox"><div style="font-size:44px">🔒</div><b style="font-size:20px">Your secret code is locked</b><p class="muted" style="margin:6px 0 0">Finish Regular, Expert or Legend to unlock it.</p></div>`}
+    <div class="row"><button class="btn ghost" data-act="hero">Change car</button>${U.rec.teacher ? '<button class="btn ghost" data-act="reset">Reset my test progress</button>' : ""}<button class="btn ghost" data-act="out">Log out</button></div>
+    <div class="foot">Özel PEV Okulları · English · 6th Grade</div>`;
+  app.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => viewMap(b.dataset.mode));
+  bindCommon();
+  window.scrollTo(0, 0);
+}
+function bindCommon() {
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => b.dataset.go === "reward" ? viewReward() : viewUnlock());
+  const h = app.querySelector('[data-act="hero"]'); if (h) h.onclick = viewAvatar;
+  const o = app.querySelector('[data-act="out"]'); if (o) o.onclick = () => { store.del("gr6:last"); U = null; ST = null; viewLogin(); };
+  const rs = app.querySelector('[data-act="reset"]'); if (rs) rs.onclick = () => { const av = ST.av; ST = blank(); ST.av = av; save(); toast("Progress reset"); viewHub(); };
+}
+
+function viewMap(md) {
+  const M = MODES[md];
+  const firstOpen = M.missions.findIndex((_, i) => !ST[md].m[i]);
+  let html = `${topBar()}<div class="mhead"><button class="btn ghost" data-act="home">◀ Home</button><h2>${LEVELS[md].badge} ${LEVELS[md].name}</h2><span class="pill">${doneCount(md)}/${M.missions.length}</span></div>`;
+  for (const W of WORLDS) {
+    html += `<section class="world"><div class="wban">${WART[W.art]}<div class="cap"><small>WORLD ${W.id} · ${W.tag}</small><b>${W.name}</b></div></div><div class="path">`;
+    M.missions.forEach((m, i) => {
+      if (m.w !== W.id) return;
+      const r = ST[md].m[i];
+      const open = !r && (i === firstOpen || U.rec.teacher);
+      const cls = r ? "done" : open ? "open" : "locked";
+      const st = r ? r.s : 0;
+      const stars = r ? `<span class="stars">${"★".repeat(st)}<span class="off">${"★".repeat(3 - st)}</span></span>` : open ? "<small>Tap to play!</small>" : "<small>🔒 Locked</small>";
+      html += `<button class="node ${cls}" data-i="${i}" ${cls === "locked" ? 'aria-disabled="true"' : ""}><span class="dot">${r ? "✓" : i + 1}${i === firstOpen ? `<span class="me">${avSvg(ST.av)}</span>` : ""}</span><span class="lbl"><small>LAP ${i + 1} · +${LEVELS[md].xpc} XP each</small><b>${esc(m.title)}</b>${stars}</span></button>`;
+    });
+    html += `</div></section>`;
+  }
+  if (modeDone(md)) html += `<button class="btn big green" data-act="final">🏁 SEE MY SECRET CODE</button>`;
+  app.innerHTML = html;
+  app.querySelector('[data-act="home"]').onclick = viewHub;
+  const f = app.querySelector('[data-act="final"]'); if (f) f.onclick = () => viewLevelDone(md, false);
+  app.querySelectorAll(".node").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (b.classList.contains("locked")) { toast("Finish the lap before this one first! 🔒"); return; }
+    viewMission(md, i);
+  });
+  const cur = app.querySelector(".node.open"); if (cur) setTimeout(() => cur.scrollIntoView({ block: "center", behavior: "smooth" }), 80); else window.scrollTo(0, 0);
+}
+
+/* ---------- missions ---------- */
+function initAns(m) {
+  switch (m.type) {
+    case "sort": return m.items.map(() => -1);
+    case "match": return m.pairs.map(() => null);
+    case "mcq": case "tf": case "write": case "short": return m.items.map(() => null);
+    case "free": return m.items.map(it => it.s);
+    case "order": return m.items.map(() => []);
+    case "bank": case "gap": return m.items.map(it => Array(gapsIn(it.t)).fill(""));
+    case "story": return Array(gapsIn(m.text)).fill("");
+    case "bankstory": return m.lines.map(l => Array(gapsIn(l[1])).fill(""));
+  }
+}
+function units(m) {
+  switch (m.type) {
+    case "sort": case "mcq": case "tf": case "write": case "short": case "order": case "bank": case "gap": return m.items.length;
+    case "match": return m.pairs.length;
+    case "story": return gapsIn(m.text);
+    case "bankstory": return m.lines.length;
+    case "free": return 0;
+  }
+}
+function complete(m, A) {
+  const filled = v => v !== null && v !== undefined && String(v).trim() !== "";
+  switch (m.type) {
+    case "sort": return A.every(v => v >= 0);
+    case "match": case "mcq": case "short": case "write": return A.every(filled);
+    case "tf": return A.every(v => v === true || v === false);
+    case "free": return A.every((v, i) => nrm(v).split(" ").filter(Boolean).length >= 4 && nrm(v) !== nrm(m.items[i].s));
+    case "order": return A.every((v, i) => v.length === m.items[i].w.filter(w => !isPunct(w)).length);
+    case "bank": case "gap": case "bankstory": return A.every(g => g.every(filled));
+    case "story": return A.every(filled);
+  }
+}
+/* grade -> array of {ok, fix} per unit */
+function grade(m, A) {
+  switch (m.type) {
+    case "sort": return m.items.map((it, i) => ({ ok: A[i] === it[1], fix: m.buckets[it[1]] }));
+    case "match": return m.pairs.map((p, i) => ({ ok: A[i] === p[1], fix: p[1] }));
+    case "mcq": return m.items.map((it, i) => ({ ok: A[i] === it.o[0], fix: it.o[0] }));
+    case "tf": return m.items.map((it, i) => ({ ok: A[i] === it[1], fix: it[1] ? "True" : "False" }));
+    case "write": return m.items.map((it, i) => ({ ok: same(A[i], it.a), fix: it.a[0] + (/\?$/.test(it.q) || /^\(\?\)/.test(it.q) || /^Did /.test(it.a[0]) ? "?" : ".") }));
+    case "short": return m.items.map((it, i) => { const t = nrm(A[i]); return { ok: it.k.every(g => g.some(k => t.includes(k))), fix: it.show }; });
+    case "order": return m.items.map((it, i) => { const words = it.w.filter(w => !isPunct(w)); const s = A[i].map(j => words[j]).join(" "); return { ok: same(s, it.a), fix: it.a[0] }; });
+    case "bank": case "gap": return m.items.map((it, i) => ({ ok: it.a.every((alts, g) => same(A[i][g], alts)), fix: fillText(it.t, it.a.map(a => a[0])) }));
+    case "story": return m.a.map((alts, g) => ({ ok: same(A[g], alts), fix: alts[0] }));
+    case "bankstory": { let g = 0; return m.lines.map((l, i) => { const n = gapsIn(l[1]); const ok = A[i].every((v, k) => same(v, m.a[g + k])); const fix = fillText(l[1], m.a.slice(g, g + n).map(a => a[0])); g += n; return { ok, fix }; }); }
+    case "free": return [];
+  }
+}
+function fillText(t, arr) { let k = 0; return t.replace(/___/g, () => arr[k++] || "___"); }
+
+function viewMission(md, i) {
+  const M = MODES[md], m = M.missions[i];
+  const rec = ST[md].m[i];
+  const review = !!rec;
+  let A = review ? rec.ans : (ST[md].d[i] || initAns(m));
+  UI = { md, i, sel: null, gap: null };
+  const P = POWER[m.p];
+  const keyBase = U.rec.sid + ":" + md + ":" + i;
+
+  function persist() { if (!review) { ST[md].d[i] = A; save(); } }
+  function body() {
+    const n = (k) => `<span class="n">${k + 1}</span>`;
+    switch (m.type) {
+      case "mcq": return m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}${esc(it.q)}</div><div class="opts">${shuffle(it.o, keyBase + k).map(o => `<button class="opt ${A[k] === o ? "on" : ""}" data-k="${k}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fix">${esc(it.o[0])}</div></div>`).join("");
+      case "tf": return `<div class="reading"><h4>📖 Read the story</h4>${esc(m.text)}</div>` + m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}${esc(it[0])}</div><div class="tfrow"><button class="opt ${A[k] === true ? "on" : ""}" data-k="${k}" data-v="1">👍 True</button><button class="opt ${A[k] === false ? "on" : ""}" data-k="${k}" data-v="0">👎 False</button></div><div class="fix">${it[1] ? "True" : "False"}</div></div>`).join("");
+      case "write": return m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}<span class="prompt">${esc(it.q)}</span></div><input class="line" data-k="${k}" value="${esc(A[k] || "")}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Write the sentence here"><div class="fix"></div></div>`).join("");
+      case "free": return m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}<b>${esc(it.q)}</b></div><textarea class="line" data-k="${k}" spellcheck="false">${esc(A[k] || "")}</textarea></div>`).join("");
+      case "short": return `<div class="reading"><h4>📖 Read the blog</h4>${esc(m.text)}</div>` + m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}<b>${esc(it.q)}</b></div><input class="line" data-k="${k}" value="${esc(A[k] || "")}" autocomplete="off" spellcheck="false" placeholder="Short answer"><div class="fix"></div></div>`).join("");
+      case "sort": {
+        const chip = k => `<button class="chip ${UI.sel === k ? "sel" : ""}" data-c="${k}" draggable="${review ? "false" : "true"}">${esc(m.items[k][0])}</button>`;
+        const order = shuffle(m.items.map((_, k) => k), keyBase);
+        return `<div class="tray" data-b="-1">${order.filter(k => A[k] < 0).map(chip).join("")}</div>
+          <div class="buckets">${m.buckets.map((b, bi) => `<div class="bucket" data-b="${bi}" role="button" tabindex="0"><h4>${esc(b)}</h4>${order.filter(k => A[k] === bi).map(chip).join("")}</div>`).join("")}</div>`;
+      }
+      case "match": {
+        const used = A.filter(Boolean);
+        const words = shuffle(m.pairs.map(p => p[1]), keyBase);
+        return `<div class="bank">${words.map(w => `<button class="chip ${used.includes(w) ? "used" : ""}" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>` +
+          m.pairs.map((p, k) => `<div class="q" data-u="${k}"><div class="mrow mk"><span class="left">${esc(p[0])}</span>→<button class="slot ${A[k] ? "full" : ""} ${UI.gap === k + ":0" ? "sel" : ""}" data-g="${k}:0">${A[k] ? esc(A[k]) : "?"}</button></div><div class="fix">${esc(p[1])}</div></div>`).join("");
+      }
+      case "bank": {
+        return `<div class="bank">${m.bank.map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>` +
+          m.items.map((it, k) => { let g = 0; const t = esc(it.t).replace(/___/g, () => { const id = k + ":" + g, v = A[k][g++]; return `<button class="slot ${v ? "full" : ""} ${UI.gap === id ? "sel" : ""}" data-g="${id}">${v ? esc(v) : "?"}</button>`; }); return `<div class="q" data-u="${k}"><div class="mk">${n(k)}${t}</div><div class="fix">${esc(fillText(it.t, it.a.map(a => a[0])))}</div></div>`; }).join("");
+      }
+      case "bankstory": {
+        return `<div class="bank">${m.bank.map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div><div class="dlg">` +
+          m.lines.map((l, k) => { let g = 0; const t = esc(l[1]).replace(/___/g, () => { const id = k + ":" + g, v = A[k][g++]; return `<button class="slot ${v ? "full" : ""} ${UI.gap === id ? "sel" : ""}" data-g="${id}">${v ? esc(v) : "?"}</button>`; }); return `<div class="q" data-u="${k}"><div class="say"><span class="who">${esc(l[0])}</span><span class="txt mk">${t}</span></div><div class="fix"></div></div>`; }).join("") + `</div>`;
+      }
+      case "gap": return m.items.map((it, k) => { let g = 0; const t = esc(it.t).replace(/___/g, () => `<input class="gapin" data-k="${k}" data-g="${g}" value="${esc(A[k][g++] || "")}" autocomplete="off" autocapitalize="off" spellcheck="false">`); return `<div class="q" data-u="${k}"><div class="mk">${n(k)}${t}</div><div class="fix"></div></div>`; }).join("");
+      case "story": {
+        let g = 0;
+        const t = esc(m.text).replace(/___/g, () => { const k = g++; return `<span class="num">${k + 1}</span><input class="gapin" data-s="${k}" value="${esc(A[k] || "")}" autocomplete="off" autocapitalize="off" spellcheck="false">`; });
+        return `${m.verbs ? `<div class="verbs">${m.verbs.map(v => `<span>${esc(v)}</span>`).join("")}</div>` : ""}<div class="reading story">${t}</div><div class="q" id="storyfix" style="display:none"></div>`;
+      }
+      case "order": return m.items.map((it, k) => {
+        const words = it.w.filter(w => !isPunct(w)), end = it.w.filter(isPunct).join("");
+        const pool = shuffle(words.map((_, j) => j), keyBase + k);
+        return `<div class="q" data-u="${k}"><div class="mk">${n(k)}<b>Build sentence ${k + 1}</b></div><div class="answer" data-k="${k}">${A[k].map((j, pos) => `<button class="chip" data-k="${k}" data-pos="${pos}">${esc(words[j])}</button>`).join("")}${A[k].length && end ? `<b style="font-size:22px">${esc(end)}</b>` : ""}</div><div class="pool">${pool.map(j => `<button class="chip ${A[k].includes(j) ? "used" : ""}" data-k="${k}" data-j="${j}">${esc(words[j])}</button>`).join("")}</div><div class="fix">${esc(it.a[0])}</div></div>`;
+      }).join("");
+    }
+  }
+  function firstEmpty() {
+    if (m.type === "match") { const k = A.findIndex(v => !v); return k < 0 ? null : k + ":0"; }
+    for (let k = 0; k < A.length; k++) for (let g = 0; g < A[k].length; g++) if (!A[k][g]) return k + ":" + g;
+    return null;
+  }
+  function render() {
+    const y = window.scrollY;
+    if (!review && ["match", "bank", "bankstory"].includes(m.type) && UI.gap === null) UI.gap = firstEmpty();
+    app.innerHTML = `${topBar()}<div class="mhead"><button class="btn ghost" data-act="map">◀ Map</button><h2>${esc(m.title)}</h2><span class="pill">Lap ${i + 1}/${M.missions.length}</span></div>
+      <details class="power" ${!review && (i === 0 || M.missions[i - 1].p !== m.p) ? "open" : ""}><summary>⚡ Power-up: ${esc(P.title)} <small style="font-family:Nunito,system-ui,sans-serif;font-size:13px;opacity:.85">(tap)</small></summary><ul>${P.lines.map(l => `<li>${l}</li>`).join("")}</ul></details>
+      <div class="card"><p class="ask">🎯 ${esc(m.ask)}</p><div id="mb">${body()}</div></div>`;
+    window.scrollTo(0, y);
+    bind();
+    actionBar();
+    if (review) showMarks(grade(m, A), true);
+  }
+  function actionBar() {
+    if (review) {
+      const r = ST[md].m[i];
+      layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${m.type === "free" ? "Sent to your teacher ✓" : `${r.c} / ${r.t} correct`} <span class="stars">${"★".repeat(r.s)}<span class="off">${"★".repeat(3 - r.s)}</span></span><small>You finished this mission.</small></div><button class="btn" id="ab">MAP ▶</button></div></div>`;
+      $("#ab").onclick = () => { layer.innerHTML = ""; viewMap(md); };
+      return;
+    }
+    const ready = complete(m, A);
+    layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${ready ? "Ready? Check your answers!" : (m.type === "free" ? "Finish all 4 sentences" : "Answer every question")}<small>${m.type === "free" ? "At least 4 words each" : "Your first try counts for stars"}</small></div><button class="btn green" id="ab" ${ready ? "" : "disabled"}>CHECK ✓</button></div></div>`;
+    $("#ab").onclick = check;
+  }
+  function refreshBar() { const b = $("#ab"); if (!b || review) return; const ready = complete(m, A); b.disabled = !ready; layer.querySelector(".msg").firstChild.textContent = ready ? "Ready? Check your answers!" : (m.type === "free" ? "Finish all 4 sentences" : "Answer every question"); }
+
+  function bind() {
+    app.querySelector('[data-act="map"]').onclick = () => { layer.innerHTML = ""; viewMap(md); };
+    const mb = $("#mb");
+    if (review) { mb.querySelectorAll("button,input,textarea").forEach(e => { if (e.tagName === "BUTTON") e.disabled = true; else e.readOnly = true; }); return; }
+    // option buttons
+    mb.querySelectorAll(".opt").forEach(b => b.onclick = () => { const k = +b.dataset.k; A[k] = m.type === "tf" ? b.dataset.v === "1" : b.dataset.v; persist(); render(); });
+    // text inputs
+    mb.querySelectorAll("input.line,textarea.line").forEach(e => e.oninput = () => { A[+e.dataset.k] = e.value; persist(); refreshBar(); });
+    mb.querySelectorAll("input.gapin").forEach(e => {
+      e.oninput = () => { if (e.dataset.s !== undefined) A[+e.dataset.s] = e.value; else A[+e.dataset.k][+e.dataset.g] = e.value; persist(); refreshBar(); };
+      e.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); const all = [...mb.querySelectorAll("input.gapin")]; const nx = all[all.indexOf(e) + 1]; if (nx) nx.focus(); } };
+    });
+    mb.querySelectorAll("input.line").forEach(e => e.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); const all = [...mb.querySelectorAll("input.line")]; const nx = all[all.indexOf(e) + 1]; if (nx) nx.focus(); } });
+    if (m.type === "sort") {
+      mb.querySelectorAll(".chip").forEach(c => {
+        c.onclick = ev => { ev.stopPropagation(); const k = +c.dataset.c; if (UI.sel !== null && UI.sel !== k && A[k] >= 0) { A[UI.sel] = A[k]; UI.sel = null; persist(); render(); return; } if (A[k] >= 0) { A[k] = -1; UI.sel = null; persist(); render(); return; } UI.sel = UI.sel === k ? null : k; render(); };
+        c.ondragstart = ev => { ev.dataTransfer.setData("text/plain", c.dataset.c); };
+      });
+      mb.querySelectorAll(".bucket,.tray").forEach(b => {
+        b.onclick = () => { if (UI.sel === null) { if (b.classList.contains("bucket")) toast("First tap a word, then tap a box!"); return; } A[UI.sel] = +b.dataset.b; UI.sel = null; persist(); render(); };
+        b.ondragover = ev => { ev.preventDefault(); b.classList.add("hot"); };
+        b.ondragleave = () => b.classList.remove("hot");
+        b.ondrop = ev => { ev.preventDefault(); const k = +ev.dataTransfer.getData("text/plain"); A[k] = +b.dataset.b; UI.sel = null; persist(); render(); };
+      });
+    }
+    if (["match", "bank", "bankstory"].includes(m.type)) {
+      const slots = [...mb.querySelectorAll(".slot")];
+      const getV = id => { const [k, g] = id.split(":").map(Number); return m.type === "match" ? A[k] : A[k][g]; };
+      const setV = (id, v) => { const [k, g] = id.split(":").map(Number); if (m.type === "match") A[k] = v; else A[k][g] = v; };
+      const nextEmpty = firstEmpty;
+      slots.forEach(s => s.onclick = () => { const id = s.dataset.g; if (getV(id)) { setV(id, m.type === "match" ? null : ""); persist(); } UI.gap = id; render(); });
+      mb.querySelectorAll(".bank .chip").forEach(c => c.onclick = () => { if (c.classList.contains("used")) return; const id = UI.gap || nextEmpty(); if (!id) { toast("All gaps are full! Tap a gap to change it."); return; } setV(id, c.dataset.w); UI.gap = null; persist(); UI.gap = nextEmpty(); render(); });
+    }
+    if (m.type === "order") {
+      mb.querySelectorAll(".pool .chip").forEach(c => c.onclick = () => { if (c.classList.contains("used")) return; A[+c.dataset.k].push(+c.dataset.j); persist(); render(); });
+      mb.querySelectorAll(".answer .chip").forEach(c => c.onclick = () => { A[+c.dataset.k].splice(+c.dataset.pos, 1); persist(); render(); });
+    }
+  }
+  function showMarks(G, silent) {
+    const mb = $("#mb");
+    if (m.type === "sort") { mb.querySelectorAll(".chip").forEach(c => { const k = +c.dataset.c; c.classList.add(G[k].ok ? "ok" : "bad"); if (!G[k].ok) c.textContent += " → " + G[k].fix; }); return; }
+    if (m.type === "story") {
+      mb.querySelectorAll("input.gapin").forEach(e => { const k = +e.dataset.s; e.classList.add(G[k].ok ? "ok" : "bad"); });
+      const bad = G.map((g, k) => g.ok ? null : `<b>${k + 1}</b> ${esc(g.fix)}`).filter(Boolean);
+      const sf = $("#storyfix"); if (bad.length) { sf.style.display = "block"; sf.className = "q bad"; sf.innerHTML = `<div class="fix" style="display:block">${bad.join(" · ")}</div>`; }
+      return;
+    }
+    G.forEach((g, k) => {
+      const q = mb.querySelector(`.q[data-u="${k}"]`); if (!q) return;
+      q.classList.add(g.ok ? "ok" : "bad");
+      const fx = q.querySelector(".fix"); if (fx && !fx.textContent) fx.textContent = g.fix;
+      q.querySelectorAll(".line,.gapin,.slot,.answer").forEach(e => e.classList.add(g.ok ? "ok" : "bad"));
+      if (m.type === "mcq" || m.type === "tf") q.querySelectorAll(".opt.on").forEach(e => e.classList.add(g.ok ? "ok" : "bad"));
+    });
+  }
+  function check() {
+    if (!complete(m, A)) return;
+    const G = grade(m, A);
+    const t = units(m), c = G.filter(g => g.ok).length;
+    const p = t ? c / t : 1;
+    const s = p >= .9 ? 3 : p >= .7 ? 2 : 1;
+    UI.rankBefore = rankOf(totalXP())[1];
+    ST[md].m[i] = { c, t, s, ans: A, xp: missionXP(md, c, s) };
+    delete ST[md].d[i];
+    save();
+    mb_lock();
+    showMarks(G);
+    layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${t ? `${c} / ${t} correct` : "Great writing!"} <span class="stars">${"★".repeat(s)}<span class="off">${"★".repeat(3 - s)}</span></span><small>${t && c < t ? "Look at the green answers, then continue." : "Awesome work!"}</small></div><button class="btn" id="ab">+${ST[md].m[i].xp} XP ▶</button></div></div>`;
+    $("#ab").onclick = () => missionDone(md, i);
+  }
+  function mb_lock() { $("#mb").querySelectorAll("button,input,textarea").forEach(e => { if (e.tagName === "BUTTON") e.disabled = true; else e.readOnly = true; }); }
+  render();
+  window.scrollTo(0, 0);
+}
+
+function missionDone(md, i) {
+  const r = ST[md].m[i], M = MODES[md], L = LEVELS[md];
+  const last = modeDone(md);
+  const rk = rankOf(totalXP() + (last && !ST[md].res ? L.bonus : 0));
+  const up = UI.rankBefore && rk[1] !== UI.rankBefore;
+  layer.innerHTML = `<div class="overlay"><div class="card pop"><div style="font-size:54px">🏎️</div><h2>LAP COMPLETE!</h2>
+    <div class="bigstars">${[0, 1, 2].map(k => `<span class="${k < r.s ? "" : "off"}">⭐</span>`).join("")}</div>
+    <p style="font-weight:800;font-size:22px;margin:4px 0 2px">+${r.xp} XP ⚡</p>
+    <p class="muted" style="margin:0 0 12px;font-weight:700">${r.c} × ${L.xpc} XP + ${L.star[r.s - 1]} XP star bonus</p>
+    ${up ? `<div class="rankup">${rk[2]} RANK UP! You are now a <b>${rk[1]}</b>!</div>` : ""}
+    ${last ? `<button class="btn big green" id="nx">CROSS THE FINISH LINE! 🏁</button>` : `<button class="btn big" id="nx">NEXT LAP ▶</button><div class="row"><button class="btn ghost" style="color:var(--ink);background:#efeaff" id="mp">Back to track</button></div>`}
+  </div></div>`;
+  if (r.s === 3 || last || up) confetti();
+  $("#nx").onclick = () => { layer.innerHTML = ""; if (last) finishMode(md); else { const nxt = M.missions.findIndex((_, k) => !ST[md].m[k]); viewMission(md, nxt); } };
+  const mp = $("#mp"); if (mp) mp.onclick = () => { layer.innerHTML = ""; viewMap(md); };
+}
+
+function calcRes(md) {
+  const M = MODES[md];
+  let c = 0, t = 0;
+  M.missions.forEach((m, k) => { const r = ST[md].m[k]; c += r.c; t += r.t; });
+  const fr = M.missions.findIndex(m => m.type === "free");
+  const wr = fr >= 0 ? ST[md].m[fr].ans.map((s, k) => (k + 1) + ") " + s.trim()).join(" | ") : "";
+  ST[md].res = { c, t, p: Math.round(c / t * 100), wr };
+  save();
+}
+function finishModeQuiet(md) { calcRes(md); send(md); }
+function finishMode(md) { calcRes(md); send(md); viewLevelDone(md, true); }
+
+function viewLevelDone(md, fresh) {
+  const r = ST[md].res, L = LEVELS[md];
+  const nextMd = MDS.find(k => !modeDone(k));
+  app.innerHTML = `${topBar()}<div class="hero"><div style="font-size:72px">${L.badge}</div><h1 class="title" style="font-size:clamp(34px,8vw,54px)">RACE COMPLETE!</h1>
+    <div class="sub">You finished ${L.name}! Score: ${r.p}% · ${r.c}/${r.t} correct · +${L.bonus} XP finish bonus</div></div>
+    ${U.rec.teacher ? "" : `<p class="white" id="sentmsg" style="text-align:center;font-weight:800;margin:-6px 0 14px">${ST[md].sent ? "✅ Your results were sent to your teacher." : "📨 Sending your results to your teacher…"}</p>`}
+    ${rankBox()}
+    ${codeBox()}
+    <div class="row"><button class="btn ghost" data-act="home">◀ Home</button>${nextMd ? `<button class="btn" data-act="next">Try ${LEVELS[nextMd].badge} ${LEVELS[nextMd].name.toUpperCase()} ▶</button>` : ""}</div>`;
+  if (fresh) confetti();
+  bindCommon();
+  app.querySelector('[data-act="home"]').onclick = viewHub;
+  const nb = app.querySelector('[data-act="next"]'); if (nb) nb.onclick = () => viewMap(nextMd);
+  window.scrollTo(0, 0);
+  if (!U.rec.teacher && !ST[md].sent) { const tick = (n) => setTimeout(() => { const el = $("#sentmsg"); if (!el) return; if (ST[md].sent) el.textContent = "✅ Your results were sent to your teacher."; else if (n < 10) tick(n + 1); else el.textContent = "📨 We'll send your results when you're online again."; }, 1500); tick(0); }
+}
+
+function viewUnlock(msg) {
+  if (!anyDone()) { viewHub(); return; }
+  const r = U.rec;
+  app.innerHTML = `${topBar()}<div class="hero"><div style="font-size:60px">🔑</div><h1 class="title" style="font-size:clamp(34px,8vw,52px)">UNLOCK YOUR REWARD</h1>
+    <div class="sub">Team number: <b style="color:var(--sun)">${r.teacher ? "00" : r.num}</b> · Your word: <b style="color:var(--sun)">${esc(r.w)}</b></div></div>
+    <form class="card login" id="uf" autocomplete="off"><label for="pw">Type ${r.size === 3 ? "a teammate's" : "your partner's"} secret word</label>
+    <input class="field" id="pw" autocapitalize="characters" spellcheck="false" placeholder="e.g. ROCKET" style="text-transform:uppercase;font-weight:800;letter-spacing:2px">
+    <div class="err" id="er">${msg ? esc(msg) : ""}</div><button class="btn big teal" type="submit">UNLOCK 🔓</button></form>
+    <div class="row"><button class="btn ghost" data-act="home">◀ Home</button></div>`;
+  app.querySelector('[data-act="home"]').onclick = viewHub;
+  $("#uf").onsubmit = e => {
+    e.preventDefault();
+    const w = nameNorm($("#pw").value).join("");
+    if (!w) return;
+    if (w === nameNorm(r.w).join("")) { $("#er").textContent = "That's YOUR word! 😄 Type your partner's secret word."; return; }
+    const hit = (DATA.teams[r.t] || []).find(x => x.h === hkey(w));
+    if (!hit) { $("#er").textContent = `That's not the right word. Find team number ${r.teacher ? "00" : r.num} and ask again!`; return; }
+    try { ST.rw = dec(hit.x, w); save(); viewReward(true); } catch (err) { $("#er").textContent = "Something went wrong. Try again!"; }
+  };
+}
+
+function viewReward(fresh) {
+  const w = ST.rw; if (!w) { viewUnlock(); return; }
+  const missing = MDS.filter(k => !modeDone(k));
+  app.innerHTML = `${topBar()}<div class="tcard pop"><div class="badges">${MDS.map(k => `<span class="${modeDone(k) ? "" : "off"}" title="${LEVELS[k].name}">${LEVELS[k].badge}</span>`).join("")}</div>
+    <div class="animal">${ANIMAL[w.animal] || "⭐"}</div>
+    <h2>${esc(w.team)}</h2><div class="members">${w.members.map(esc).join(" &amp; ")}</div>
+    <div class="msg">You have won the race together!</div>
+    <div class="sw"><div class="k">YOUR CLASS SECRET WORD</div><div class="v">#${w.idx} · ${esc(w.word)}</div>
+    <p style="margin:6px 0 0;font-weight:700">Your class needs every team's word to reveal the secret sentence. Bring word <b>#${w.idx}</b> to class!</p></div>
+    <p style="font-weight:800;margin:12px 0 0">${missing.length ? `Collect all 3 badges! Next: ${LEVELS[missing[0]].badge} ${LEVELS[missing[0]].name}` : "🏆 You have all 3 badges. Amazing!"}</p></div>
+    <div class="row"><button class="btn ghost" data-act="home">◀ Home</button>${missing.length ? `<button class="btn" data-act="next">Play ${LEVELS[missing[0]].badge} ${LEVELS[missing[0]].name.toUpperCase()} ▶</button>` : ""}</div>`;
+  if (fresh) confetti();
+  app.querySelector('[data-act="home"]').onclick = viewHub;
+  const nb = app.querySelector('[data-act="next"]'); if (nb) nb.onclick = () => viewMap(missing[0]);
+  window.scrollTo(0, 0);
+}
+
+viewLogin();
+}
+</script>
+</body>
+</html>
