@@ -178,6 +178,12 @@ textarea.line{resize:vertical;min-height:70px}
 .action .in{width:100%;max-width:760px;display:flex;align-items:center;gap:12px}
 .action .msg{flex:1;color:#fff;font-weight:800;line-height:1.25}
 .action .msg small{display:block;opacity:.75;font-weight:700}
+.q.retry .mk::after{content:"  ↻ Try again!";color:var(--red);font-weight:800;font-size:15px}
+.q.retry .line,.q.retry .gapin,.q.retry .slot,.q.retry .answer,.gapin.retry{border-color:var(--red);background:#fff4f4;animation:shake .35s}
+.opt.tried{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.chip.fail{border-color:var(--orange);background:#fff1e6;box-shadow:0 4px 0 #e0a070}
+.tries{display:inline-block;background:#ffffff26;border-radius:99px;padding:1px 10px;font-size:13px;margin-left:6px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .donebadge{display:inline-block;background:var(--green);color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:14px}
 </style>
 
@@ -517,6 +523,7 @@ function nrm(s) {
   s = s.replace(/\bcan'?t\b/g, "can not").replace(/\bcannot\b/g, "can not").replace(/\bwon'?t\b/g, "will not").replace(/n't\b/g, " not");
   s = s.replace(/\b(did|do|does|has|have|had|is|are|was|were)nt\b/g, "$1 not");
   s = s.replace(/'ve\b/g, " have").replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ll\b/g, " will").replace(/'s\b/g, " has");
+  s = s.replace(/\bim\b/g, "i am").replace(/\bive\b/g, "i have").replace(/\b(you|we|they)ve\b/g, "$1 have").replace(/\byoure\b/g, "you are").replace(/\btheyre\b/g, "they are").replace(/\b(it|he|she|that|what|who|there)s\b/g, "$1 has");
   return s.replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 }
 const same = (x, list) => list.some(a => nrm(a) === nrm(x));
@@ -773,15 +780,20 @@ function viewMission(md, i) {
   const rec = ST[md].m[i];
   const review = !!rec;
   let A = review ? rec.ans : (ST[md].d[i] || initAns(m));
+  if (!ST[md].z) ST[md].z = {};
+  let Z = review ? { tr: rec.tr || [], st: rec.st || [], wr: [] } : (ST[md].z[i] || { tr: [], st: [], wr: [] });
+  const XPC = typeof LEVELS !== "undefined" ? LEVELS[md].xpc : 10;
+  const maxTry = u => (m.type === "tf" || (m.type === "mcq" && m.items[u].o.length === 2)) ? 1 : 3;
+  const W = [0, 1, .5, .2];
   UI = { md, i, sel: null, gap: null };
   const P = POWER[m.p];
   const keyBase = U.rec.sid + ":" + md + ":" + i;
 
-  function persist() { if (!review) { ST[md].d[i] = A; save(); } }
+  function persist() { if (!review) { ST[md].d[i] = A; ST[md].z[i] = Z; save(); } }
   function body() {
     const n = (k) => `<span class="n">${k + 1}</span>`;
     switch (m.type) {
-      case "mcq": return m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}${esc(it.q)}</div><div class="opts">${shuffle(it.o, keyBase + k).map(o => `<button class="opt ${A[k] === o ? "on" : ""}" data-k="${k}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fix">${esc(it.o[0])}</div></div>`).join("");
+      case "mcq": return m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}${esc(it.q)}</div><div class="opts">${shuffle(it.o, keyBase + k).map(o => `<button class="opt ${A[k] === o ? "on" : ""} ${(Z.wr[k] || []).includes(o) ? "tried" : ""}" data-k="${k}" data-v="${esc(o)}" ${(Z.wr[k] || []).includes(o) ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div><div class="fix">${esc(it.o[0])}</div></div>`).join("");
       case "tf": return `<div class="reading"><h4>📖 Read the story</h4>${esc(m.text)}</div>` + m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}${esc(it[0])}</div><div class="tfrow"><button class="opt ${A[k] === true ? "on" : ""}" data-k="${k}" data-v="1">👍 True</button><button class="opt ${A[k] === false ? "on" : ""}" data-k="${k}" data-v="0">👎 False</button></div><div class="fix">${it[1] ? "True" : "False"}</div></div>`).join("");
       case "write": return m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}<span class="prompt">${esc(it.q)}</span></div><input class="line" data-k="${k}" value="${esc(A[k] || "")}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Write the sentence here"><div class="fix"></div></div>`).join("");
       case "free": return m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}<b>${esc(it.q)}</b></div><textarea class="line" data-k="${k}" spellcheck="false">${esc(A[k] || "")}</textarea></div>`).join("");
@@ -819,7 +831,13 @@ function viewMission(md, i) {
       }).join("");
     }
   }
-  function firstEmpty() {
+  function firstEmptyOpen() {
+    if (m.type === "match") { const k = A.findIndex((v, k) => !v && !Z.st[k]); return k < 0 ? null : k + ":0"; }
+    for (let k = 0; k < A.length; k++) if (!Z.st[k]) for (let g = 0; g < A[k].length; g++) if (!A[k][g]) return k + ":" + g;
+    return null;
+  }
+  function firstEmpty() { return firstEmptyOpen(); }
+  function firstEmptyOld() {
     if (m.type === "match") { const k = A.findIndex(v => !v); return k < 0 ? null : k + ":0"; }
     for (let k = 0; k < A.length; k++) for (let g = 0; g < A[k].length; g++) if (!A[k][g]) return k + ":" + g;
     return null;
@@ -833,9 +851,51 @@ function viewMission(md, i) {
     window.scrollTo(0, y);
     bind();
     actionBar();
-    if (review) showMarks(grade(m, A), true);
+    if (review && !rec.st && !UI.justDone) showMarks(grade(m, A), true); else applyState();
+  }
+  function unitEls(u) {
+    const mb = $("#mb");
+    switch (m.type) {
+      case "sort": return [...mb.querySelectorAll(`.chip[data-c="${u}"]`)];
+      case "match": return [...mb.querySelectorAll(`.slot[data-g="${u}:0"]`)];
+      case "bank": case "bankstory": return [...mb.querySelectorAll(`.slot[data-g^="${u}:"]`)];
+      case "mcq": case "tf": return [...mb.querySelectorAll(`.opt[data-k="${u}"]`)];
+      case "write": case "short": return [...mb.querySelectorAll(`.line[data-k="${u}"]`)];
+      case "gap": return [...mb.querySelectorAll(`.gapin[data-k="${u}"]`)];
+      case "story": return [...mb.querySelectorAll(`.gapin[data-s="${u}"]`)];
+      case "order": return [...mb.querySelectorAll(`[data-k="${u}"]`)];
+    }
+    return [];
+  }
+  function applyState() {
+    const t = units(m); if (!t) { if (review || UI.justDone) mb_lock(); return; }
+    const fixes = grade(m, A).map(g => g.fix);
+    const storyFails = [];
+    for (let u = 0; u < t; u++) {
+      const st = Z.st[u], retry = !st && Z.tr[u] > 0;
+      const cls = st === "ok" ? "ok" : st === "fail" ? "bad" : retry ? "retry" : "";
+      if (!cls) continue;
+      const q = $("#mb").querySelector(`.q[data-u="${u}"]`);
+      if (q) { q.classList.add(cls); const fx = q.querySelector(".fix"); if (st === "fail" && fx && !fx.textContent) fx.textContent = fixes[u]; }
+      const els = unitEls(u);
+      els.forEach(e => {
+        if (m.type === "mcq" || m.type === "tf") { if (e.classList.contains("on") && st) e.classList.add(st === "fail" ? "ok" : cls); }
+        else if (m.type === "sort") e.classList.add(st === "fail" ? "fail" : cls);
+        else if (m.type !== "order" || e.classList.contains("answer")) e.classList.add(cls);
+        if (st) { if (e.tagName === "BUTTON") e.disabled = true; else if (e.tagName === "INPUT" || e.tagName === "TEXTAREA") e.readOnly = true; }
+      });
+      if (m.type === "story" && st === "fail") storyFails.push(`<b>${u + 1}</b> ${esc(fixes[u])}`);
+    }
+    if (storyFails.length) { const sf = $("#storyfix"); sf.style.display = "block"; sf.className = "q bad"; sf.innerHTML = `<div class="fix" style="display:block">${storyFails.join(" · ")}</div>`; }
+    if (review || UI.justDone) mb_lock();
   }
   function actionBar() {
+    if (UI.justDone) {
+      const r = ST[md].m[i];
+      layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${r.t ? `${r.c} / ${r.t} right on the first try` : "Great writing!"} <span class="stars">${"★".repeat(r.s)}<span class="off">${"★".repeat(3 - r.s)}</span></span><small>${r.t && r.c < r.t ? "Look at the green and orange answers, then continue." : "Awesome work!"}</small></div><button class="btn" id="ab">+${r.xp} XP ▶</button></div></div>`;
+      $("#ab").onclick = () => { UI.justDone = false; missionDone(md, i); };
+      return;
+    }
     if (review) {
       const r = ST[md].m[i];
       layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${m.type === "free" ? "Sent to your teacher ✓" : `${r.c} / ${r.t} correct`} <span class="stars">${"★".repeat(r.s)}<span class="off">${"★".repeat(3 - r.s)}</span></span><small>You finished this mission.</small></div><button class="btn" id="ab">MAP ▶</button></div></div>`;
@@ -843,10 +903,12 @@ function viewMission(md, i) {
       return;
     }
     const ready = complete(m, A);
-    layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${ready ? "Ready? Check your answers!" : (m.type === "free" ? "Finish all 4 sentences" : "Answer every question")}<small>${m.type === "free" ? "At least 4 words each" : "Your first try counts for stars"}</small></div><button class="btn green" id="ab" ${ready ? "" : "disabled"}>CHECK ✓</button></div></div>`;
+    const again = Z.tr.some(x => x > 0);
+    const okN = Z.st.filter(x => x === "ok").length, tN = units(m);
+    layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${ready ? (again ? "Fixed them? Check again!" : "Ready? Check your answers!") : (m.type === "free" ? "Finish all 4 sentences" : again ? "Fix the red answers" : "Answer every question")}<small>${m.type === "free" ? "At least 4 words each" : again ? `${okN} / ${tN} correct so far · fewer XP for each new try` : "3 tries per question · first try = most XP"}</small></div><button class="btn green" id="ab" ${ready ? "" : "disabled"}>${again ? "CHECK AGAIN ↻" : "CHECK ✓"}</button></div></div>`;
     $("#ab").onclick = check;
   }
-  function refreshBar() { const b = $("#ab"); if (!b || review) return; const ready = complete(m, A); b.disabled = !ready; layer.querySelector(".msg").firstChild.textContent = ready ? "Ready? Check your answers!" : (m.type === "free" ? "Finish all 4 sentences" : "Answer every question"); }
+  function refreshBar() { const b = $("#ab"); if (!b || review) return; const ready = complete(m, A); b.disabled = !ready; const again = Z.tr.some(x => x > 0); layer.querySelector(".msg").firstChild.textContent = ready ? (again ? "Fixed them? Check again!" : "Ready? Check your answers!") : (m.type === "free" ? "Finish all 4 sentences" : again ? "Fix the red answers" : "Answer every question"); }
 
   function bind() {
     app.querySelector('[data-act="map"]').onclick = () => { layer.innerHTML = ""; viewMap(md); };
@@ -877,8 +939,8 @@ function viewMission(md, i) {
       const slots = [...mb.querySelectorAll(".slot")];
       const getV = id => { const [k, g] = id.split(":").map(Number); return m.type === "match" ? A[k] : A[k][g]; };
       const setV = (id, v) => { const [k, g] = id.split(":").map(Number); if (m.type === "match") A[k] = v; else A[k][g] = v; };
-      const nextEmpty = firstEmpty;
-      slots.forEach(s => s.onclick = () => { const id = s.dataset.g; if (getV(id)) { setV(id, m.type === "match" ? null : ""); persist(); } UI.gap = id; render(); });
+      const nextEmpty = () => { const id = firstEmptyOpen(); return id; };
+      slots.forEach(s => s.onclick = () => { const id = s.dataset.g; if (Z.st[+id.split(":")[0]]) return; if (getV(id)) { setV(id, m.type === "match" ? null : ""); persist(); } UI.gap = id; render(); });
       mb.querySelectorAll(".bank .chip").forEach(c => c.onclick = () => { if (c.classList.contains("used")) return; const id = UI.gap || nextEmpty(); if (!id) { toast("All gaps are full! Tap a gap to change it."); return; } setV(id, c.dataset.w); UI.gap = null; persist(); UI.gap = nextEmpty(); render(); });
     }
     if (m.type === "order") {
@@ -903,20 +965,60 @@ function viewMission(md, i) {
       if (m.type === "mcq" || m.type === "tf") q.querySelectorAll(".opt.on").forEach(e => e.classList.add(g.ok ? "ok" : "bad"));
     });
   }
+  function setCorrect(u) {
+    switch (m.type) {
+      case "sort": A[u] = m.items[u][1]; break;
+      case "match": A[u] = m.pairs[u][1]; break;
+      case "mcq": A[u] = m.items[u].o[0]; break;
+      case "tf": A[u] = m.items[u][1]; break;
+      case "bank": A[u] = m.items[u].a.map(x => x[0]); break;
+      case "bankstory": { let g = 0; for (let k = 0; k < u; k++) g += gapsIn(m.lines[k][1]); A[u] = A[u].map((_, j) => m.a[g + j][0]); break; }
+      case "order": { const it = m.items[u], words = it.w.filter(w => !isPunct(w)), used = []; const toks = it.a[0].replace(/[?.!,]/g, "").split(/\s+/); A[u] = toks.map(tk => { const j = words.findIndex((w, j) => !used.includes(j) && w.toLowerCase() === tk.toLowerCase()); used.push(j); return j; }).filter(j => j >= 0); break; }
+    }
+  }
+  function resetWrong(u) {
+    switch (m.type) {
+      case "sort": A[u] = -1; break;
+      case "match": A[u] = null; break;
+      case "mcq": (Z.wr[u] = Z.wr[u] || []).push(A[u]); A[u] = null; break;
+      case "order": A[u] = []; break;
+      case "bank": A[u] = A[u].map((v, g) => same(v, m.items[u].a[g]) ? v : ""); break;
+      case "bankstory": { let g0 = 0; for (let k = 0; k < u; k++) g0 += gapsIn(m.lines[k][1]); A[u] = A[u].map((v, g) => same(v, m.a[g0 + g]) ? v : ""); break; }
+    }
+  }
   function check() {
     if (!complete(m, A)) return;
-    const G = grade(m, A);
-    const t = units(m), c = G.filter(g => g.ok).length;
+    const t = units(m);
+    if (t) {
+      const G = grade(m, A);
+      let pending = 0;
+      G.forEach((g, u) => {
+        if (Z.st[u]) return;
+        Z.tr[u] = (Z.tr[u] || 0) + 1;
+        if (g.ok) Z.st[u] = "ok";
+        else if (Z.tr[u] >= maxTry(u)) { Z.st[u] = "fail"; setCorrect(u); }
+        else { pending++; resetWrong(u); }
+      });
+      UI.gap = null; UI.sel = null;
+      if (pending) {
+        persist();
+        render();
+        toast(pending === 1 ? "1 answer is wrong. Try again!" : pending + " answers are wrong. Try again!");
+        const first = $("#mb").querySelector(".q.retry, .gapin.retry, .tray .chip"); if (first) first.scrollIntoView({ block: "center", behavior: "smooth" });
+        return;
+      }
+    }
+    const c = t ? Z.st.filter((x, u) => x === "ok" && Z.tr[u] === 1).length : 0;
     const p = t ? c / t : 1;
     const s = p >= .9 ? 3 : p >= .7 ? 2 : 1;
-    UI.rankBefore = rankOf(totalXP())[1];
-    ST[md].m[i] = { c, t, s, ans: A, xp: missionXP(md, c, s) };
-    delete ST[md].d[i];
+    let xp = 0; for (let u = 0; u < t; u++) if (Z.st[u] === "ok") xp += Math.floor(XPC * W[Z.tr[u]]);
+    if (typeof LEVELS !== "undefined") xp += LEVELS[md].star[s - 1];
+    if (typeof rankOf === "function") UI.rankBefore = rankOf(totalXP())[1];
+    ST[md].m[i] = { c, t, s, ans: A, xp, st: Z.st, tr: Z.tr };
+    delete ST[md].d[i]; delete ST[md].z[i];
     save();
-    mb_lock();
-    showMarks(G);
-    layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${t ? `${c} / ${t} correct` : "Great writing!"} <span class="stars">${"★".repeat(s)}<span class="off">${"★".repeat(3 - s)}</span></span><small>${t && c < t ? "Look at the green answers, then continue." : "Awesome work!"}</small></div><button class="btn" id="ab">+${ST[md].m[i].xp} XP ▶</button></div></div>`;
-    $("#ab").onclick = () => missionDone(md, i);
+    UI.justDone = true;
+    render();
   }
   function mb_lock() { $("#mb").querySelectorAll("button,input,textarea").forEach(e => { if (e.tagName === "BUTTON") e.disabled = true; else e.readOnly = true; }); }
   render();
@@ -931,7 +1033,7 @@ function missionDone(md, i) {
   layer.innerHTML = `<div class="overlay"><div class="card pop"><div style="font-size:54px">🏎️</div><h2>LAP COMPLETE!</h2>
     <div class="bigstars">${[0, 1, 2].map(k => `<span class="${k < r.s ? "" : "off"}">⭐</span>`).join("")}</div>
     <p style="font-weight:800;font-size:22px;margin:4px 0 2px">+${r.xp} XP ⚡</p>
-    <p class="muted" style="margin:0 0 12px;font-weight:700">${r.c} × ${L.xpc} XP + ${L.star[r.s - 1]} XP star bonus</p>
+    <p class="muted" style="margin:0 0 12px;font-weight:700">${r.t ? `${r.c} / ${r.t} right on the first try · ` : ""}+${L.star[r.s - 1]} XP star bonus</p>
     ${up ? `<div class="rankup">${rk[2]} RANK UP! You are now a <b>${rk[1]}</b>!</div>` : ""}
     ${last ? `<button class="btn big green" id="nx">CROSS THE FINISH LINE! 🏁</button>` : `<button class="btn big" id="nx">NEXT LAP ▶</button><div class="row"><button class="btn ghost" style="color:var(--ink);background:#efeaff" id="mp">Back to track</button></div>`}
   </div></div>`;
